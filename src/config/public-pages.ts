@@ -1,4 +1,5 @@
 import { KATANA_PATH } from '@/content/katana';
+import { MEI_MEI_PATH } from '@/content/snow-leopard-mei-mei';
 
 import {
   FLOOR_PAGE_PATH,
@@ -13,6 +14,7 @@ export const ENGLISH_ONLY_PAGE_PATHS = [
   FLOOR_PAGE_PATH,
   SHERU_PAGE_PATH,
   KATANA_PATH,
+  MEI_MEI_PATH,
 ];
 
 /** Canonical public paths use no trailing slash, except the site root. */

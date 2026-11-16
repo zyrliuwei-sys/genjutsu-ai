@@ -1318,5 +1318,14 @@
   "sheru.generator.loading": "Création de votre entrée de lion…",
   "sheru.generator.retry": "Réessayer cette entrée",
   "katana.nav": "Higgsfield Katana",
-  "landing.hero.katana_tag": "Montages de référence, méthode et coûts"
+  "landing.hero.katana_tag": "Montages de référence, méthode et coûts",
+  "meimei.nav": "Snow Leopard Mei Mei",
+  "landing.hero.meimei_tag": "Votre animal tend la patte",
+  "meimei.generator.title": "Créez votre vidéo de patte tendue",
+  "meimei.generator.choose": "Choisissez votre référence",
+  "meimei.generator.photo": "Votre chat ou votre chien",
+  "meimei.generator.photo_hint": "Un animal, visage et poitrail visibles",
+  "meimei.generator.generate": "Créer ma vidéo",
+  "meimei.generator.loading": "Création du geste de votre animal…",
+  "meimei.generator.retry": "Réessayer ce geste"
 }

@@ -185,6 +185,7 @@ for (const { slug } of TREND_PAGES) {
     '58th-floor-ai': 'floor-studio',
     'sheru-bhai-ai': 'sheru-studio',
     'higgsfield-katana': 'katana-editor',
+    'snow-leopard-mei-mei': 'mei-studio',
   };
   const studio =
     standaloneStudios[slug] ??

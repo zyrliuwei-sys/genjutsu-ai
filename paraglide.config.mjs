@@ -32,27 +32,27 @@ export const paraglideConfig = {
     {
       // A single English trend index, including links from translated pages.
       pattern:
-        '/:page(genjutsu-trends|58th-floor-ai|sheru-bhai-ai|higgsfield-katana)',
+        '/:page(genjutsu-trends|58th-floor-ai|sheru-bhai-ai|higgsfield-katana|snow-leopard-mei-mei)',
       localized: [
         [
           'en',
-          '/:page(genjutsu-trends|58th-floor-ai|sheru-bhai-ai|higgsfield-katana)',
+          '/:page(genjutsu-trends|58th-floor-ai|sheru-bhai-ai|higgsfield-katana|snow-leopard-mei-mei)',
         ],
         [
           'de',
-          '/:page(genjutsu-trends|58th-floor-ai|sheru-bhai-ai|higgsfield-katana)',
+          '/:page(genjutsu-trends|58th-floor-ai|sheru-bhai-ai|higgsfield-katana|snow-leopard-mei-mei)',
         ],
         [
           'fr',
-          '/:page(genjutsu-trends|58th-floor-ai|sheru-bhai-ai|higgsfield-katana)',
+          '/:page(genjutsu-trends|58th-floor-ai|sheru-bhai-ai|higgsfield-katana|snow-leopard-mei-mei)',
         ],
         [
           'es',
-          '/:page(genjutsu-trends|58th-floor-ai|sheru-bhai-ai|higgsfield-katana)',
+          '/:page(genjutsu-trends|58th-floor-ai|sheru-bhai-ai|higgsfield-katana|snow-leopard-mei-mei)',
         ],
         [
           'pt-BR',
-          '/:page(genjutsu-trends|58th-floor-ai|sheru-bhai-ai|higgsfield-katana)',
+          '/:page(genjutsu-trends|58th-floor-ai|sheru-bhai-ai|higgsfield-katana|snow-leopard-mei-mei)',
         ],
       ],
     },

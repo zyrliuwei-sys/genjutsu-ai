@@ -294,12 +294,21 @@ export const SHERU_THEMES = [
 const SHERU_DIRECTION =
   'Transform only the main walking figure into a pale lion-headed adult using the photo for body build, clothing and shoes. Keep the palace columns, floor reflections, forward walk, side glance, final stance, camera and timing of the reference. Keep the mane attached naturally above the collar. Do not copy the original brown jacket unless it appears in the photo. Do not add an auction, dialogue, extra people, text or new actions.';
 
+/** Silent 10-second meadow reference; the full 4:3 frame is padded to 16:9. */
+export const MEI_MEI_THEMES = [
+  { slug: 'meadow', name: 'Meadow · paws at you', seconds: 10 },
+] as const;
+
+const MEI_MEI_DIRECTION =
+  'Replace the big-eyed snow leopard with the cat or dog from the photo, including its own face and fur. Keep the grassy meadow, falling pink petals, approach to the lens and raised front paw with pads facing the viewer. Preserve the reference camera and timing. Keep natural animal paws, not human hands. Do not copy the original oversized black eyes or add text, extra animals or new actions.';
+
 export type GenjutsuSubject =
   | 'person'
   | 'vehicle'
   | 'couple'
   | 'character'
   | 'lion'
+  | 'pet'
   | 'duo';
 
 /** Trusted reference context: never transform scenery when replacing a performer. */
@@ -307,6 +316,22 @@ export const GENJUTSU_REFERENCES: Record<
   string,
   { name: string; direction: string; subject?: GenjutsuSubject }
 > = {
+  ...Object.fromEntries(
+    MEI_MEI_THEMES.map((theme) => [
+      `meimei-${theme.slug}`,
+      {
+        name: theme.name,
+        direction: MEI_MEI_DIRECTION,
+        subject: 'pet' as const,
+      },
+    ])
+  ),
+  'snow-leopard-mei-mei': {
+    name: 'Snow Leopard Mei Mei',
+    direction:
+      'Replace only the main animal with the cat or dog from the photo. Preserve the uploaded clip’s setting, paw gestures, camera, framing and timing. Keep the pet’s own face, eye color, ears and fur markings, with natural paws. Do not add people, text, extra animals or new actions.',
+    subject: 'pet',
+  },
   ...Object.fromEntries(
     SHERU_THEMES.map((theme) => [
       `sheru-${theme.slug}`,
@@ -686,6 +711,15 @@ export function buildGenjutsuPrompt(
 ) {
   const crowd = provider === 'fal' ? '@Image1' : 'reference image 2';
   const extra = typeof prompt === 'string' ? prompt.trim().slice(0, 500) : '';
+  if (subject === 'pet') {
+    const pet = provider === 'fal' ? '@Element1' : 'reference image 1';
+    const base = [
+      'Edit the input video. Preserve the original background, lighting, camera, framing and timing.',
+      `Replace the main animal with the pet in ${pet}. Use the photo for its species, breed, face, eye color, ears, muzzle, whiskers, body proportions and fur markings. The replacement must be visible throughout; do not retain the original animal’s face or merge the two identities.`,
+      'Follow the reference movement with stable animal anatomy and coherent shadows. Keep exactly two front paws with natural pads and toes. No human hands, extra limbs, duplicate animals, flicker, text or unrelated cuts.',
+    ].join(' ');
+    return extra ? `${base}\nAdditional direction: ${extra}` : base;
+  }
   if (subject === 'lion') {
     const person = provider === 'fal' ? '@Element1' : 'reference image 1';
     const base = [

@@ -26,6 +26,12 @@ const PAGES: Entry[] = [
 
 const EFFECTS: Entry[] = [
   {
+    path: '/snow-leopard-mei-mei',
+    title: 'Snow Leopard Mei Mei',
+    description:
+      'Make a paws-at-you video with a cat or dog photo and a silent 10-second meadow reference. Includes the Snowmei meme origin, examples and photo tips.',
+  },
+  {
     path: '/hit-the-road-dude-ai',
     title: 'Hit the Road Dude AI',
     description:

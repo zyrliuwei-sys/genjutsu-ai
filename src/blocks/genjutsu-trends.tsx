@@ -14,6 +14,7 @@ import {
   trendsIntro,
 } from '@/content/genjutsu-trends';
 import { KATANA_PATH } from '@/content/katana';
+import { MEI_MEI_PATH } from '@/content/snow-leopard-mei-mei';
 
 import '@/styles/genjutsu-trends.css';
 
@@ -55,6 +56,18 @@ export function GenjutsuTrends() {
             </nav>
           </div>
         </header>
+
+        <aside className="trends-wrap border-border mb-10 border-y py-6">
+          <p className="trends-kicker">New pet template</p>
+          <a className="trends-text-link" href={MEI_MEI_PATH}>
+            Snow Leopard Mei Mei: your pet’s paws-at-you video
+            <ArrowRight size={17} aria-hidden />
+          </a>
+          <p className="text-muted-foreground mt-2 max-w-2xl">
+            Discover the Snowmei meme and use your cat or dog photo in the
+            10-second meadow reference.
+          </p>
+        </aside>
 
         <aside className="trends-wrap border-border mb-10 border-y py-6">
           <p className="trends-kicker">New studio template</p>

@@ -87,12 +87,23 @@ export const TREND_PAGES = [
     key: 'katana',
     image: katanaExamples[0].poster,
   },
+  {
+    slug: 'snow-leopard-mei-mei',
+    key: 'meimei',
+    image: '/videos/snow-leopard-mei-mei/meadow.jpg',
+  },
 ] as const;
 
 export type TrendSlug = (typeof TREND_PAGES)[number]['slug'];
 
 /** Hand-picked adjacent music, reaction and photo-to-scene workflows. */
 export const RELATED_TRENDS: Record<TrendSlug, readonly TrendSlug[]> = {
+  'snow-leopard-mei-mei': [
+    'hit-the-road-dude-ai',
+    'sheru-bhai-ai',
+    'dame-hombro-ai',
+    'crazy-frog-ai',
+  ],
   'higgsfield-katana': [
     '58th-floor-ai',
     'tiny-desk-ai',
@@ -100,11 +111,11 @@ export const RELATED_TRENDS: Record<TrendSlug, readonly TrendSlug[]> = {
     'sheru-bhai-ai',
   ],
   'sheru-bhai-ai': [
+    'snow-leopard-mei-mei',
     'higgsfield-katana',
     'hit-the-road-dude-ai',
     'crazy-frog-ai',
     'flying-car-ai',
-    'dime-dime-baby-ai',
   ],
   '58th-floor-ai': [
     'higgsfield-katana',
@@ -114,11 +125,11 @@ export const RELATED_TRENDS: Record<TrendSlug, readonly TrendSlug[]> = {
     'pollo-ai-kissing',
   ],
   'hit-the-road-dude-ai': [
+    'snow-leopard-mei-mei',
     'sheru-bhai-ai',
     'dime-dime-baby-ai',
     'crazy-frog-ai',
     'dame-hombro-ai',
-    'flying-car-ai',
   ],
   'dime-dime-baby-ai': [
     'hit-the-road-dude-ai',
@@ -167,11 +178,11 @@ export const RELATED_TRENDS: Record<TrendSlug, readonly TrendSlug[]> = {
     'tiny-desk-ai',
   ],
   'dame-hombro-ai': [
+    'snow-leopard-mei-mei',
     'hit-the-road-dude-ai',
     'dime-dime-baby-ai',
     'bulin-47-ai',
     'ozil-ai',
-    'pollo-ai-kissing',
   ],
   'tiny-desk-ai': [
     'higgsfield-katana',

@@ -6,6 +6,7 @@ import { m } from '@/paraglide/messages.js';
 import { CONTENT_SLUGS } from '@/blocks/content-links';
 import { GuideCard } from '@/components/guide-card';
 import { KATANA_PATH, katanaMeta } from '@/content/katana';
+import { MEI_MEI_PATH, meiMeiMeta } from '@/content/snow-leopard-mei-mei';
 
 const MAX_CARDS = 8;
 
@@ -14,6 +15,11 @@ type Card = { href: string; coverTitle: string; title: string };
 /** Every guide plus the evergreen content pages, newest guides first. */
 export function guideCards(excludeHref?: string): Card[] {
   return [
+    {
+      href: MEI_MEI_PATH,
+      coverTitle: 'Snow Leopard Mei Mei',
+      title: meiMeiMeta.title,
+    },
     {
       href: KATANA_PATH,
       coverTitle: 'Higgsfield Katana',

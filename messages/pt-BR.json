@@ -1318,5 +1318,14 @@
   "sheru.generator.loading": "Criando sua entrada de leão…",
   "sheru.generator.retry": "Tentar esta entrada novamente",
   "katana.nav": "Higgsfield Katana",
-  "landing.hero.katana_tag": "Edições de referência, processo e custos"
+  "landing.hero.katana_tag": "Edições de referência, processo e custos",
+  "meimei.nav": "Snow Leopard Mei Mei",
+  "landing.hero.meimei_tag": "Seu pet estende a patinha",
+  "meimei.generator.title": "Crie seu vídeo da patinha",
+  "meimei.generator.choose": "Escolha a referência",
+  "meimei.generator.photo": "Seu gato ou cachorro",
+  "meimei.generator.photo_hint": "Um pet, rosto e peito visíveis",
+  "meimei.generator.generate": "Gerar meu vídeo",
+  "meimei.generator.loading": "Criando o gesto do seu pet…",
+  "meimei.generator.retry": "Tentar este gesto novamente"
 }

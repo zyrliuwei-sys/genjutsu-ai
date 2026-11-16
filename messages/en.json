@@ -2074,5 +2074,14 @@
   "sheru.generator.loading": "Making your lion entrance…",
   "sheru.generator.retry": "Try this entrance again",
   "katana.nav": "Higgsfield Katana",
-  "landing.hero.katana_tag": "Reference edits, workflow and costs"
+  "landing.hero.katana_tag": "Reference edits, workflow and costs",
+  "meimei.nav": "Snow Leopard Mei Mei",
+  "landing.hero.meimei_tag": "Your pet, the paws-at-you moment",
+  "meimei.generator.title": "Make your paws-at-you video",
+  "meimei.generator.choose": "Choose your reference",
+  "meimei.generator.photo": "Your cat or dog",
+  "meimei.generator.photo_hint": "One pet, face and chest visible",
+  "meimei.generator.generate": "Generate my pet video",
+  "meimei.generator.loading": "Making your pet’s paw moment…",
+  "meimei.generator.retry": "Try this paw moment again"
 }
