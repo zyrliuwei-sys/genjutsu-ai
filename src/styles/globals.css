@@ -338,28 +338,12 @@
 }
 /* Theme cards sit in one row: a swipeable strip on small screens, every card
    side by side on desktop. */
-.eg-generator[data-themed='true'] .eg-generator-template-list > button,
-.eg-generator[data-themed='true'] .eg-generator-template-list > label {
+.eg-generator[data-themed='true'] .eg-generator-template-list > button {
   width: 42%;
   aspect-ratio: 16 / 9;
 }
-/* Own-video card leads the theme row on desktop; below lg it sits beside the
-   photo upload instead. */
-@media (min-width: 1024px) {
-  .eg-generator[data-themed='true'] .eg-generator-template-list > label {
-    display: flex;
-    position: relative;
-    gap: 4px;
-  }
-  .eg-generator[data-themed='true']
-    .eg-generator-template-list
-    > label::before {
-    display: none;
-  }
-}
 @media (min-width: 640px) {
-  .eg-generator[data-themed='true'] .eg-generator-template-list > button,
-  .eg-generator[data-themed='true'] .eg-generator-template-list > label {
+  .eg-generator[data-themed='true'] .eg-generator-template-list > button {
     width: 28%;
   }
 }
@@ -370,8 +354,7 @@
     grid-auto-columns: minmax(0, 1fr);
     overflow: visible;
   }
-  .eg-generator[data-themed='true'] .eg-generator-template-list > button,
-  .eg-generator[data-themed='true'] .eg-generator-template-list > label {
+  .eg-generator[data-themed='true'] .eg-generator-template-list > button {
     width: 100%;
     aspect-ratio: 3 / 4;
   }

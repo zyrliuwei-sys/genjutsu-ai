@@ -545,6 +545,7 @@ export function GenjutsuGenerator({
     removeReference: string;
     removePhoto: string;
     referenceEmpty: string;
+    optionalReferenceHint: string;
     uploadReference: string;
     customReference: string;
     referenceRequirements: string;
@@ -656,22 +657,13 @@ export function GenjutsuGenerator({
       '[aria-pressed="true"], [data-selected="true"]'
     );
     if (!strip || !card) return;
-    // Land the selected card just right of the pinned upload card.
-    const upload = strip.querySelector<HTMLElement>(
-      '[data-testid="template-own-video"]'
-    );
-    const pinned =
-      upload && upload.offsetWidth > 0 && upload !== card
-        ? upload.getBoundingClientRect().right -
-          strip.getBoundingClientRect().left +
-          12
-        : 4;
+    // Keep the selected effect aligned with the strip's padded start.
     strip.scrollTo({
       left:
         strip.scrollLeft +
         card.getBoundingClientRect().left -
         strip.getBoundingClientRect().left -
-        pinned,
+        4,
       behavior: 'instant',
     });
   };
@@ -1931,8 +1923,7 @@ export function GenjutsuGenerator({
             {theme?.title ??
               (referenceOnly ? copy.customReference : copy.ui.aiEffects)}
           </h2>
-          {/* Desktop: the effect picked below the preview, echoed here so the
-              panel reads as effect → photo → size → generate. */}
+          {/* Desktop: keep the chosen effect and both uploads together. */}
           {panelPicker && (
             <div className="flex flex-col gap-2 max-lg:hidden">
               <span className="text-sm font-medium">{theme?.choose}</span>
@@ -2043,41 +2034,34 @@ export function GenjutsuGenerator({
               // squares; reference-only pages keep the single stacked tile.
               'eg-generator-assets grid grid-cols-2 gap-3',
               referenceOnly && 'grid-cols-1 gap-4',
-              panelPicker
-                ? 'grid-cols-2 gap-3'
-                : 'lg:flex lg:min-h-0 lg:flex-1 lg:flex-col-reverse lg:gap-2'
+              !needsPartner &&
+                'lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:gap-4'
             )}
           >
             <div
               className={cn(
                 'flex min-w-0 flex-col gap-2',
-                theme && !panelPicker && 'lg:hidden',
+                'lg:min-h-0 lg:flex-1',
                 needsPartner && 'hidden'
               )}
             >
-              <div
-                className={cn(
-                  'flex flex-col',
-                  !referenceOnly && !panelPicker && 'lg:hidden'
-                )}
-              >
+              <div className="flex flex-col">
                 <label
                   htmlFor={referenceInputId}
                   className="text-sm font-medium"
                 >
                   {copy.customReference}
                 </label>
-                <span className="text-muted-foreground text-xs">MP4, MOV</span>
+                <span className="text-muted-foreground text-xs lg:hidden">
+                  MP4, MOV
+                </span>
+                <span className="text-muted-foreground hidden text-xs lg:block">
+                  {referenceOnly ? 'MP4, MOV' : copy.optionalReferenceHint}
+                </span>
               </div>
               <div
-                style={referenceOnly ? { display: 'block' } : undefined}
                 data-testid="selected-reference-video"
-                className={cn(
-                  'eg-generator-upload border-border bg-muted hover:border-primary/70 relative overflow-hidden rounded-xl border border-dashed transition-colors',
-                  !panelPicker && 'lg:hidden',
-                  'aspect-square',
-                  panelPicker && 'lg:aspect-[3/4]'
-                )}
+                className="eg-generator-upload border-border bg-muted hover:border-primary/70 relative aspect-square overflow-hidden rounded-xl border border-dashed transition-colors lg:aspect-auto lg:min-h-36 lg:flex-1"
               >
                 <input
                   id={referenceInputId}
@@ -2097,6 +2081,8 @@ export function GenjutsuGenerator({
                   }
                   className="absolute inset-0 z-20 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
                   onChange={(event) => {
+                    if (event.target.files?.[0])
+                      track('effect_select', { effect: 'own_video' });
                     void selectAsset(
                       event.target.files?.[0],
                       'video',
@@ -2118,15 +2104,7 @@ export function GenjutsuGenerator({
                     <span className="eg-generator-upload-label text-sm font-medium">
                       {copy.uploadReference}
                     </span>
-                    <span
-                      className={cn(
-                        'eg-generator-upload-formats text-muted-foreground text-[11px] max-lg:hidden',
-                        theme && 'hidden'
-                      )}
-                    >
-                      {copy.referenceEmpty}
-                    </span>
-                    <span className="eg-generator-upload-formats text-muted-foreground text-[11px] lg:hidden">
+                    <span className="eg-generator-upload-formats text-muted-foreground text-[11px]">
                       MP4, MOV
                     </span>
                   </div>
@@ -2181,14 +2159,6 @@ export function GenjutsuGenerator({
                   </button>
                 )}
             </div>
-            {!theme && !creditsQuery.data?.hasPaidOrder && (
-              <p
-                data-testid="first-price-desktop"
-                className="border-primary/30 bg-primary/5 text-foreground hidden rounded-lg border px-3 py-2.5 text-sm font-medium lg:block"
-              >
-                {copy.firstPrice}
-              </p>
-            )}
             <UploadSlot
               label={theme?.photo ?? copy.ui.yourPhoto}
               hint={theme?.photoHint ?? copy.ui.photoHint}
@@ -2201,11 +2171,12 @@ export function GenjutsuGenerator({
               onRemove={() => setLead(undefined)}
               removeLabel={copy.removePhoto}
               testId="upload-lead"
-              rootClassName={panelPicker ? undefined : 'lg:min-h-0 lg:flex-1'}
+              rootClassName={needsPartner ? undefined : 'lg:min-h-0 lg:flex-1'}
               frameClassName={cn(
-                !panelPicker && 'lg:aspect-auto lg:min-h-48 lg:flex-1',
                 'aspect-square',
-                panelPicker && 'lg:aspect-[3/4]'
+                needsPartner
+                  ? 'lg:aspect-[3/4]'
+                  : 'lg:aspect-auto lg:min-h-36 lg:flex-1'
               )}
             />
             {theme?.partner && (
@@ -2331,10 +2302,8 @@ export function GenjutsuGenerator({
                 data-testid="first-price"
                 className={cn(
                   'text-muted-foreground -mx-2 text-center text-[10px] leading-4 whitespace-nowrap min-[375px]:text-[11px] sm:text-xs',
-                  // Themed side panels use a two-column upload grid. Keep
-                  // the price below the action at every viewport so it
-                  // never takes the photo's place in that grid.
-                  theme ? 'max-[360px]:text-[9px] lg:text-[10px]' : 'lg:hidden'
+                  'lg:text-[10px]',
+                  theme && 'max-[360px]:text-[9px]'
                 )}
               >
                 {copy.firstPrice}
@@ -2394,33 +2363,8 @@ export function GenjutsuGenerator({
                 effectsLastScroll.current = performance.now();
                 if (effectsReturnPending.current) returnToSelectedEffect();
               }}
-              className="eg-generator-template-list flex snap-x scroll-pl-1 gap-3 overflow-x-auto overscroll-x-contain p-1 [scrollbar-color:rgb(255_255_255/0.2)_transparent] [scrollbar-width:thin] lg:scroll-pl-[12.75rem]"
+              className="eg-generator-template-list flex snap-x scroll-pl-1 gap-3 overflow-x-auto overscroll-x-contain p-1 [scrollbar-color:rgb(255_255_255/0.2)_transparent] [scrollbar-width:thin]"
             >
-              {/* Opens the reference-video input kept in the Create column.
-                  Pinned to the left edge so uploading stays one tap away while
-                  the effects scroll underneath. */}
-              <label
-                htmlFor={referenceInputId}
-                data-testid="template-own-video"
-                data-selected={referenceSource === 'upload' && !ownVideo}
-                onClick={() => track('effect_select', { effect: 'own_video' })}
-                className={cn(
-                  'border-border bg-muted hover:border-primary/70 before:bg-card sticky left-0 z-10 flex aspect-[4/3] w-24 shrink-0 cursor-pointer snap-start flex-col items-center justify-center gap-1 rounded-xl border border-dashed p-1.5 text-center ring-2 transition-colors before:absolute before:inset-y-[-0.25rem] before:right-[-0.75rem] before:left-[-1rem] before:-z-10 max-lg:hidden lg:w-48',
-                  referenceSource === 'upload' && !ownVideo
-                    ? 'ring-primary'
-                    : 'ring-transparent'
-                )}
-              >
-                <span className="bg-primary/15 text-primary-text ring-primary/40 flex size-6 items-center justify-center rounded-full ring-1">
-                  <Video className="size-4" aria-hidden="true" />
-                </span>
-                <span className="text-xs leading-none font-semibold">
-                  {copy.uploadReference}
-                </span>
-                <span className="text-muted-foreground text-[10px] leading-none">
-                  MP4, MOV
-                </span>
-              </label>
               {templates.map((template) => (
                 <button
                   key={template.id}

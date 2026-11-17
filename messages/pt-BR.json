@@ -68,6 +68,7 @@
   "landing.generator.remove_reference": "Remover vídeo de referência",
   "landing.generator.remove_photo": "Remover foto do personagem",
   "landing.generator.reference_empty": "Clique para enviar seu vídeo ou escolha um efeito",
+  "landing.generator.optional_reference_hint": "Opcional ao usar um efeito",
   "landing.generator.upload_reference": "Enviar vídeo",
   "landing.generator.custom_reference": "Seu vídeo",
   "common.metadata.title": "Genjutsu AI – Gerador de vídeos com IA",

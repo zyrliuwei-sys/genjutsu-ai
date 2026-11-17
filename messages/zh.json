@@ -75,6 +75,7 @@
   "landing.generator.remove_reference": "移除参考视频",
   "landing.generator.remove_photo": "移除人物照片",
   "landing.generator.reference_empty": "点击上传自己的视频，或选择一个效果",
+  "landing.generator.optional_reference_hint": "选择效果模板时无需上传视频",
   "landing.generator.upload_reference": "上传视频",
   "landing.generator.custom_reference": "你的视频",
   "$schema": "https://inlang.com/schema/inlang-message-format",

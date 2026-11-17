@@ -68,6 +68,7 @@
   "landing.generator.remove_reference": "Vorlagenvideo entfernen",
   "landing.generator.remove_photo": "Personenfoto entfernen",
   "landing.generator.reference_empty": "Klicke, um dein Video hochzuladen, oder wähle einen Effekt",
+  "landing.generator.optional_reference_hint": "Bei einem Effekt ist kein Upload nötig",
   "landing.generator.upload_reference": "Video hochladen",
   "landing.generator.custom_reference": "Dein Video",
   "common.metadata.title": "Genjutsu AI – KI-Videogenerator",

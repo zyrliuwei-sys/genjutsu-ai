@@ -529,6 +529,8 @@ export function GenjutsuGenerator({
             removeReference: m['landing.generator.remove_reference'](),
             removePhoto: m['landing.generator.remove_photo'](),
             referenceEmpty: m['landing.generator.reference_empty'](),
+            optionalReferenceHint:
+              m['landing.generator.optional_reference_hint'](),
             uploadReference: m['landing.generator.upload_reference'](),
             customReference: m['landing.generator.custom_reference'](),
             referenceRequirements:

@@ -75,6 +75,7 @@
   "landing.generator.remove_reference": "Remove reference video",
   "landing.generator.remove_photo": "Remove character photo",
   "landing.generator.reference_empty": "Click to upload your video, or select an effect",
+  "landing.generator.optional_reference_hint": "Optional when using an effect",
   "landing.generator.upload_reference": "Upload video",
   "landing.generator.custom_reference": "Your video",
   "$schema": "https://inlang.com/schema/inlang-message-format",
