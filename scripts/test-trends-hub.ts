@@ -184,8 +184,6 @@ for (const { slug } of TREND_PAGES) {
   const standaloneStudios: Record<string, string> = {
     '58th-floor-ai': 'floor-studio',
     'sheru-bhai-ai': 'sheru-studio',
-    'higgsfield-katana': 'katana-editor',
-    'snow-leopard-mei-mei': 'mei-studio',
   };
   const studio =
     standaloneStudios[slug] ??
@@ -197,6 +195,34 @@ const home = markup(await get('/'));
 assert.ok(
   /<main\b[^>]*>[\s\S]*href="\/genjutsu-trends"[\s\S]*<\/main>/.test(home)
 );
+
+const retiredSlugs = ['higgsfield-katana', 'snow-leopard-mei-mei'];
+const discoveryPages = [
+  { path: '/', content: home },
+  { path: '/genjutsu-trends', content: body },
+  { path: '/sitemap.xml', content: sitemap },
+  ...(await Promise.all(
+    [
+      '/guides',
+      '/llms.txt',
+      '/llms-full.txt',
+      '/higgsfield-genjutsu-alternative',
+    ].map(async (path) => ({ path, content: markup(await get(path)) }))
+  )),
+];
+for (const slug of retiredSlugs) {
+  for (const { path, content } of discoveryPages) {
+    assert.ok(!content.includes(`/${slug}`), `${path}: links to ${slug}`);
+  }
+  for (const prefix of ['', '/de', '/fr', '/es', '/pt-br', '/zh']) {
+    for (const suffix of ['', '/']) {
+      const path = `${prefix}/${slug}${suffix}`;
+      const response = await fetch(origin + path);
+      assert.equal(response.status, 404, path);
+    }
+  }
+}
+
 console.log(
   JSON.stringify(
     {

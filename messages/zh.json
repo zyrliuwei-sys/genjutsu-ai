@@ -2073,16 +2073,5 @@
   "sheru.generator.photo_hint": "单人成人，服装和鞋子清晰可见",
   "sheru.generator.generate": "生成我的 Sheru 视频",
   "sheru.generator.loading": "正在制作狮头角色出场视频…",
-  "sheru.generator.retry": "重新尝试这个出场场景",
-  "katana.nav": "Higgsfield Katana",
-  "landing.hero.katana_tag": "参考视频重剪、使用方法与费用",
-  "meimei.nav": "Snow Leopard Mei Mei",
-  "landing.hero.meimei_tag": "你的宠物，向镜头伸爪",
-  "meimei.generator.title": "制作你的宠物伸爪视频",
-  "meimei.generator.choose": "选择参考视频",
-  "meimei.generator.photo": "你的猫或狗",
-  "meimei.generator.photo_hint": "一只宠物，脸部和胸部清晰可见",
-  "meimei.generator.generate": "生成我的宠物视频",
-  "meimei.generator.loading": "正在制作宠物伸爪视频…",
-  "meimei.generator.retry": "重新尝试这段伸爪视频"
+  "sheru.generator.retry": "重新尝试这个出场场景"
 }

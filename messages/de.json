@@ -1317,16 +1317,5 @@
   "sheru.generator.photo_hint": "Eine erwachsene Person, Kleidung und Schuhe sichtbar",
   "sheru.generator.generate": "Mein Sheru-Video erstellen",
   "sheru.generator.loading": "Dein Löwenauftritt entsteht…",
-  "sheru.generator.retry": "Diesen Auftritt erneut versuchen",
-  "katana.nav": "Higgsfield Katana",
-  "landing.hero.katana_tag": "Referenz-Edits, Ablauf und Kosten",
-  "meimei.nav": "Snow Leopard Mei Mei",
-  "landing.hero.meimei_tag": "Dein Haustier streckt die Pfote aus",
-  "meimei.generator.title": "Erstelle dein Pfoten-Video",
-  "meimei.generator.choose": "Referenz auswählen",
-  "meimei.generator.photo": "Deine Katze oder dein Hund",
-  "meimei.generator.photo_hint": "Ein Tier, Gesicht und Brust sichtbar",
-  "meimei.generator.generate": "Mein Tier-Video erstellen",
-  "meimei.generator.loading": "Dein Pfoten-Video entsteht…",
-  "meimei.generator.retry": "Diesen Pfoten-Moment erneut versuchen"
+  "sheru.generator.retry": "Diesen Auftritt erneut versuchen"
 }

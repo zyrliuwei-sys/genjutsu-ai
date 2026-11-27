@@ -1,5 +1,3 @@
-import { katanaExamples } from '@/content/katana';
-
 export const TREND_HUB_PATH = '/genjutsu-trends';
 export const FLOOR_GUIDE_PATH = '/guides/58th-floor';
 export const SHERU_GUIDE_PATH = '/guides/who-started-sheru-bhai-trend';
@@ -82,50 +80,20 @@ export const TREND_PAGES = [
     key: 'sheru',
     image: '/videos/sheru/palace.jpg',
   },
-  {
-    slug: 'higgsfield-katana',
-    key: 'katana',
-    image: katanaExamples[0].poster,
-  },
-  {
-    slug: 'snow-leopard-mei-mei',
-    key: 'meimei',
-    image: '/videos/snow-leopard-mei-mei/meadow.jpg',
-  },
 ] as const;
 
 export type TrendSlug = (typeof TREND_PAGES)[number]['slug'];
 
 /** Hand-picked adjacent music, reaction and photo-to-scene workflows. */
 export const RELATED_TRENDS: Record<TrendSlug, readonly TrendSlug[]> = {
-  'snow-leopard-mei-mei': [
-    'hit-the-road-dude-ai',
-    'sheru-bhai-ai',
-    'dame-hombro-ai',
-    'crazy-frog-ai',
-  ],
-  'higgsfield-katana': [
-    '58th-floor-ai',
-    'tiny-desk-ai',
-    'dime-dime-baby-ai',
-    'sheru-bhai-ai',
-  ],
-  'sheru-bhai-ai': [
-    'snow-leopard-mei-mei',
-    'higgsfield-katana',
-    'hit-the-road-dude-ai',
-    'crazy-frog-ai',
-    'flying-car-ai',
-  ],
+  'sheru-bhai-ai': ['hit-the-road-dude-ai', 'crazy-frog-ai', 'flying-car-ai'],
   '58th-floor-ai': [
-    'higgsfield-katana',
     'tiny-desk-ai',
     'bulin-47-ai',
     'burning-bridges-ai',
     'pollo-ai-kissing',
   ],
   'hit-the-road-dude-ai': [
-    'snow-leopard-mei-mei',
     'sheru-bhai-ai',
     'dime-dime-baby-ai',
     'crazy-frog-ai',
@@ -178,14 +146,12 @@ export const RELATED_TRENDS: Record<TrendSlug, readonly TrendSlug[]> = {
     'tiny-desk-ai',
   ],
   'dame-hombro-ai': [
-    'snow-leopard-mei-mei',
     'hit-the-road-dude-ai',
     'dime-dime-baby-ai',
     'bulin-47-ai',
     'ozil-ai',
   ],
   'tiny-desk-ai': [
-    'higgsfield-katana',
     '58th-floor-ai',
     'burning-bridges-ai',
     'pollo-ai-kissing',

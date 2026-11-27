@@ -5,8 +5,6 @@ import {
 } from '@/config/trends';
 import { m } from '@/paraglide/messages.js';
 import { SiteHeader, type NavItem } from '@/components/site-header';
-import { KATANA_PATH, katanaExamples } from '@/content/katana';
-import { MEI_MEI_PATH, meiMeiMedia } from '@/content/snow-leopard-mei-mei';
 
 export function Header() {
   const navLinks: NavItem[] = [
@@ -14,12 +12,6 @@ export function Header() {
       label: m['landing.nav.trending'](),
       items: [
         { href: TREND_HUB_PATH, label: 'All trends' },
-        {
-          href: MEI_MEI_PATH,
-          label: m['meimei.nav'](),
-          description: m['landing.hero.meimei_tag'](),
-          thumb: meiMeiMedia.poster,
-        },
         {
           href: FLOOR_PAGE_PATH,
           label: m['floor.nav'](),
@@ -91,12 +83,6 @@ export function Header() {
           label: m['sheru.nav'](),
           description: m['landing.hero.sheru_tag'](),
           thumb: '/videos/sheru/palace.jpg',
-        },
-        {
-          href: KATANA_PATH,
-          label: m['katana.nav'](),
-          description: m['landing.hero.katana_tag'](),
-          thumb: katanaExamples[0].poster,
         },
       ],
     },

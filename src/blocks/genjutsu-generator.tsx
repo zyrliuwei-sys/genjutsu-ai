@@ -10,7 +10,6 @@ import {
   FLYING_CAR_THEMES,
   HIT_THE_ROAD_THEMES,
   KISS_THEMES,
-  MEI_MEI_THEMES,
   OZIL_THEMES,
   SHERU_THEMES,
   TINY_DESK_THEMES,
@@ -41,38 +40,12 @@ export function GenjutsuGenerator({
     | 'road'
     | 'dime'
     | 'sheru'
-    | 'meimei'
     | 'floor';
 } = {}) {
   // Mode switcher (Video Character Swap / Text to Video) is hidden for now.
   const [mode] = useState<'text' | 'edit'>('edit');
   const locale = getLocale();
   const themed = useMemo(() => {
-    if (theme === 'meimei') {
-      return {
-        title: m['meimei.generator.title'](),
-        choose: m['meimei.generator.choose'](),
-        photo: m['meimei.generator.photo'](),
-        photoHint: m['meimei.generator.photo_hint'](),
-        generate: m['meimei.generator.generate'](),
-        loading: m['meimei.generator.loading'](),
-        retry: m['meimei.generator.retry'](),
-        uploadTemplateId: 'snow-leopard-mei-mei',
-        pickerInPanel: true,
-        preserveFullPhoto: true,
-        templates: MEI_MEI_THEMES.map((item) => ({
-          id: `meimei-${item.slug}`,
-          name: item.name,
-          asset: `meimei-${item.slug}`,
-          image: `/videos/snow-leopard-mei-mei/${item.slug}.jpg`,
-          thumb: `/videos/snow-leopard-mei-mei/${item.slug}.jpg`,
-          clip: `/videos/snow-leopard-mei-mei/references/${item.slug}.mp4`,
-          duration: item.seconds,
-          ratios: '16:9',
-          prompt: '',
-        })),
-      };
-    }
     if (theme === 'sheru') {
       return {
         title: m['sheru.generator.title'](),
