@@ -11,6 +11,7 @@
 import { normalizeEvolinkBaseUrl } from '@/core/ai/evolink';
 import { FalProvider } from '@/core/ai/fal';
 import { ReplicateProvider } from '@/core/ai/replicate';
+import { testSeeApiConnection } from '@/core/ai/seeapi';
 import { AIMediaType } from '@/core/ai/types';
 import { ResendProvider } from '@/core/email/resend';
 import {
@@ -65,6 +66,8 @@ export async function runTest(
         return await testFal(inputs, configs);
       case 'evolink':
         return await testEvolink(configs);
+      case 'seeapi':
+        return await testSeeApiConnection(configs);
       default:
         return { success: false, message: `No test available for "${group}"` };
     }

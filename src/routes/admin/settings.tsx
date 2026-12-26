@@ -398,6 +398,11 @@ function SettingField({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
       />
+      {setting.group === 'seeapi' && (
+        <p className="text-muted-foreground text-xs break-words">
+          {tDynamic(`admin.settings.tips.${setting.name}`)}
+        </p>
+      )}
     </div>
   );
 }

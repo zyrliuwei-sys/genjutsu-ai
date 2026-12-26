@@ -1,8 +1,13 @@
 import { eq } from 'drizzle-orm';
 
 import { db } from '@/core/db';
+import { runD1AtomicBatch } from '@/core/db/d1';
 import { envConfigs } from '@/config';
 import { config } from '@/config/db/schema';
+import {
+  normalizeSeeApiBaseUrl,
+  normalizeSeeApiConfigs,
+} from '@/config/seeapi';
 import { decryptSecret, encryptSecret, isEncryptedSecret } from '@/lib/crypto';
 
 import { getSettings } from './settings';
@@ -120,6 +125,32 @@ export function isMaskedConfigValue(value: string): boolean {
   return value.startsWith(MASK_PREFIX);
 }
 
+/** Never reuse a key belonging to a legacy custom endpoint on the official one. */
+export async function prepareSeeApiChanges(
+  changes: ConfigMap,
+  saved?: ConfigMap
+) {
+  const values = normalizeSeeApiConfigs(changes);
+  if (
+    values.seeapi_base_url !== undefined &&
+    (values.seeapi_api_key === undefined ||
+      isMaskedConfigValue(values.seeapi_api_key))
+  ) {
+    const current = saved ?? (await getDbConfigs());
+    if (current.seeapi_api_key) {
+      try {
+        // All accepted spellings, including /v1, resolve to the same origin.
+        normalizeSeeApiBaseUrl(current.seeapi_base_url);
+      } catch {
+        throw new Error(
+          'Re-enter the SeeAPI API Key when changing the endpoint.'
+        );
+      }
+    }
+  }
+  return values;
+}
+
 /**
  * Save multiple configs to database (upsert). Protected keys are silently
  * dropped — see PROTECTED_CONFIG_KEYS. Masked values round-tripped from the
@@ -127,6 +158,7 @@ export function isMaskedConfigValue(value: string): boolean {
  * encrypted at rest — see SECRET_SETTING_NAMES / SECRET_KEY_PATTERN.
  */
 export async function saveConfigs(configs: ConfigMap) {
+  configs = await prepareSeeApiChanges(configs);
   const entries = await Promise.all(
     Object.entries(configs)
       .filter(
@@ -144,21 +176,21 @@ export async function saveConfigs(configs: ConfigMap) {
     return;
   }
 
-  await db().transaction(async (tx: any) => {
-    for (const [name, value] of entries) {
-      const [existing] = await tx
-        .select()
-        .from(config)
-        .where(eq(config.name, name))
-        .limit(1);
+  // Save credentials and their endpoint together, including concurrent first saves.
+  const upsert = (tx: ReturnType<typeof db>, [name, value]: [string, string]) =>
+    tx
+      .insert(config)
+      .values({ name, value })
+      .onConflictDoUpdate({ target: config.name, set: { value } });
 
-      if (existing) {
-        await tx.update(config).set({ value }).where(eq(config.name, name));
-      } else {
-        await tx.insert(config).values({ name, value });
-      }
-    }
-  });
+  const database = db();
+  if (envConfigs.database_provider === 'd1') {
+    await runD1AtomicBatch(entries.map((entry) => upsert(database, entry)));
+  } else {
+    await database.transaction(async (tx: typeof database) => {
+      for (const entry of entries) await upsert(tx, entry);
+    });
+  }
 
   // Invalidate cache
   cachedConfigs = null;

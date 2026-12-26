@@ -5,6 +5,8 @@
  * Kept in its own file so the client bundle doesn't pull in provider SDKs.
  */
 
+import { seeApiTestSpec } from '@/config/seeapi';
+
 export interface TestField {
   name: string;
   label: string;
@@ -259,6 +261,7 @@ export const testSpecs: Record<string, TestSpec> = {
     group: 'evolink',
     fields: [],
   },
+  seeapi: seeApiTestSpec,
 };
 
 export function getTestSpec(group: string): TestSpec | undefined {

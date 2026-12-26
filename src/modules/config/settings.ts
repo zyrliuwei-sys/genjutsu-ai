@@ -1,3 +1,5 @@
+import { seeApiSettingGroup, seeApiSettings } from '@/config/seeapi';
+
 /**
  * Settings definitions — tabs, groups, and fields.
  *
@@ -184,6 +186,7 @@ export function getSettingGroups(): SettingGroup[] {
       description: 'Evolink AI API (image, video, chat)',
       tab: 'ai',
     },
+    seeApiSettingGroup,
     {
       name: 'prompt_safety',
       title: 'Prompt Safety',
@@ -945,6 +948,8 @@ export function getSettings(): Setting[] {
       group: 'evolink',
       tab: 'ai',
     },
+
+    ...seeApiSettings,
 
     // ─── AI / Prompt Safety ─────────────────────────────────────────
     {
