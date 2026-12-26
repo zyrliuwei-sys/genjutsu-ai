@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { AIMediaType, EvolinkProvider, FalProvider } from '@/core/ai';
 import { getAuth } from '@/core/auth';
+import { checkInputs } from '@/core/content-safety/seeapi';
 import {
   promptSafetyError,
   scanPromptWithWaffo,
@@ -120,9 +121,7 @@ async function POST({ request }: { request: Request }) {
         'Configure public R2 storage in Admin Settings before generating'
       );
     if (!readiness.safetyReady)
-      return respErr(
-        'Configure prompt safety screening in Admin Settings before generating'
-      );
+      return respErr('Content safety check unavailable');
     if (!readiness.aspects.includes(aspect))
       return respErr(
         'This video editing API does not support the selected video size'
@@ -211,6 +210,13 @@ async function POST({ request }: { request: Request }) {
       return respErr('Insufficient credits');
     }
 
+    await checkInputs(
+      configs,
+      submissionId,
+      prompt,
+      crowdImage ? [leadImage, crowdImage] : [leadImage],
+      referenceVideo
+    );
     const claim = await createTaskOnce({
       id: submissionId,
       userId: session.user.id,

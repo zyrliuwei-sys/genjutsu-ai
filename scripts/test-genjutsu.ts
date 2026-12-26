@@ -17,6 +17,7 @@ const storage = {
   r2_bucket_name: 'test',
   r2_account_id: 'test',
   r2_domain: 'https://media.example.test',
+  seeapi_api_key: 'offline-test',
   waffo_prompt_safety_enabled: 'false',
 };
 assert.equal(genjutsuReadiness({}).ready, false);
@@ -26,6 +27,11 @@ assert.equal(
 );
 const ready = genjutsuReadiness({ ...storage, evolink_api_key: 'test' });
 assert.equal(ready.ready, true);
+assert.equal(
+  genjutsuReadiness({ ...storage, evolink_api_key: 'test', seeapi_api_key: '' })
+    .ready,
+  false
+);
 assert.equal(
   genjutsuReadiness({
     ...storage,

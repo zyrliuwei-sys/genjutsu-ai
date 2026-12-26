@@ -4,6 +4,7 @@ import {
   FalProvider,
   AITaskStatus as FalStatus,
 } from '@/core/ai';
+import { checkOutput, SafetyCheckError } from '@/core/content-safety/seeapi';
 import {
   GENJUTSU_ENDPOINT,
   GENJUTSU_MODEL_ID,
@@ -60,7 +61,7 @@ export function isBusyError(error?: string | null) {
  * budget or credentials, and invalid input. Everything else is worth a retry.
  */
 export function isRetryableError(error?: string | null) {
-  return !/content policy|safety filter|real person|credits?\b.*left|insufficient|quota|balance|unauthori[sz]ed|forbidden|api key|invalid|not supported|unsupported|\((400|401|402|403|404|422)\)/i.test(
+  return !/content[ _-]policy|safety[ _-]filter|nsfw|moderation|real person|credits?\b.*left|insufficient|quota|balance|unauthori[sz]ed|forbidden|api key|invalid|not supported|unsupported|\((400|401|402|403|404|422)\)/i.test(
     error || ''
   );
 }
@@ -86,7 +87,8 @@ export async function submitGenjutsuEvolink(
 // messages; the raw text stays in ai_task.task_result for admins.
 export function publicTaskError(error?: string | null) {
   if (!error) return null;
-  if (/content policy|safety filter/i.test(error))
+  if (error === 'Content safety check unavailable') return error;
+  if (/content[ _-]policy|safety[ _-]filter|nsfw|moderation/i.test(error))
     return 'Content policy violation';
   if (isBusyError(error)) return 'Service busy';
   return 'Generation failed';
@@ -111,7 +113,10 @@ export function taskView(task: any) {
     aspect: options.aspect ?? '9:16',
     referenceName: options.referenceName,
     credits: Number(task.costCredits) || 0,
-    url: result.video?.url ?? result.images?.[0]?.url ?? null,
+    url:
+      task.status === AITaskStatus.SUCCESS
+        ? (result.video?.url ?? result.images?.[0]?.url ?? null)
+        : null,
     error: publicTaskError(result.error),
     archivePending: result.archivePending === true,
     createdAt: task.createdAt,
@@ -207,6 +212,12 @@ async function pollEvolink(
   }
   if (res.status === 'completed') {
     if (!res.url) return { status: 'failed', error: 'No result returned' };
+    await checkOutput(
+      configs,
+      task.id,
+      task.mediaType === AIMediaType.IMAGE ? 'image' : 'video',
+      res.url
+    );
     if (task.mediaType === AIMediaType.IMAGE) {
       const url = await archive(res.url, `studio/${task.id}.png`, 'image/png');
       return {
@@ -259,16 +270,12 @@ async function pollFal(
     };
   }
   if (res.taskStatus === FalStatus.SUCCESS) {
-    if (
-      !(res.taskResult as any)?.video?.url &&
-      !(res.taskResult as any)?.images?.[0]?.url
-    ) {
-      return { status: 'failed', error: 'No result returned' };
-    }
-    const original =
-      (res.taskResult as any)?.video?.url ??
-      (res.taskResult as any)?.images?.[0]?.url;
     const video = mediaType === AIMediaType.VIDEO;
+    const original = video
+      ? (res.taskResult as any)?.video?.url
+      : (res.taskResult as any)?.images?.[0]?.url;
+    if (!original) return { status: 'failed', error: 'No result returned' };
+    await checkOutput(configs, task.id, video ? 'video' : 'image', original);
     const options = parseJson<{ aspect?: string; normalizedFrame?: boolean }>(
       task.options
     );
@@ -290,7 +297,6 @@ async function pollFal(
     return {
       status: 'success',
       taskResult: {
-        ...(res.taskResult as any),
         ...(video ? { video: { url } } : { images: [{ url }] }),
         archivePending: url === original,
       },
@@ -467,6 +473,15 @@ export async function refreshTask(task: any, configs: Record<string, string>) {
       await updateTask({ taskId: task.id, status: AITaskStatus.PROCESSING });
     }
   } catch (error: any) {
+    if (error instanceof SafetyCheckError) {
+      // The generator has already finished. Never resubmit rejected media.
+      await updateTask({
+        taskId: task.id,
+        status: AITaskStatus.FAILED,
+        taskResult: { error: error.message },
+      });
+      return taskView(await findTask(task.id));
+    }
     // Evolink: likely a transient network/API error — keep polling, but give
     // up (and refund) once the task is clearly stuck.
     const age = Date.now() - new Date(task.createdAt).getTime();

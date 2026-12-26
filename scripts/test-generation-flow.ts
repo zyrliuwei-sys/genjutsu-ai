@@ -156,6 +156,32 @@ globalThis.fetch = originalFetch;
 
 const { GENJUTSU_MODEL_ID } = await import('../src/config/genjutsu');
 const { refreshTask } = await import('../src/routes/api/studio/-shared');
+function videoReview() {
+  return Response.json({
+    id: 'review-1',
+    provider: 'seeapi',
+    model: 'video-nsfw-filter',
+    endpoint: 'video-moderation',
+    status: 'succeeded',
+    result: {
+      type: 'json',
+      data: {
+        flagged: false,
+        output: {
+          scope: 'sampled_frames',
+          sampling_complete: true,
+          checked_frames: 32,
+          flagged_frame_count: 0,
+          nsfw_detected: false,
+          frames: Array.from({ length: 32 }, () => ({
+            nsfw_detected: false,
+            nsfw: [],
+          })),
+        },
+      },
+    },
+  });
+}
 const stuck = await createTaskOnce({
   ...params,
   id: 'stuck',
@@ -188,6 +214,7 @@ globalThis.fetch = async (input) => {
     });
   if (url.startsWith('https://provider.example.com/'))
     return new Response(new Uint8Array([1, 2, 3]));
+  if (url === 'https://api.seeapi.com/v1/inferences') return videoReview();
   if (url.includes('r2.cloudflarestorage.com')) {
     archiveAttempts++;
     return new Response(null, { status: archiveAttempts === 1 ? 400 : 200 });
@@ -214,6 +241,7 @@ await client.execute({
 });
 const pendingArchive = await refreshTask(await findTask(archiveTask.task.id), {
   evolink_api_key: 'fake',
+  seeapi_api_key: 'offline',
 });
 assert.equal(pendingArchive.status, 'success');
 assert.equal(pendingArchive.archivePending, true);
@@ -254,11 +282,13 @@ globalThis.fetch = async (input) => {
       results: ['https://provider.example.com/wrong.mp4'],
     });
   if (url.includes('provider.example.com')) return new Response(landscapeBytes);
+  if (url === 'https://api.seeapi.com/v1/inferences') return videoReview();
   throw new Error('Wrong-ratio output must not be stored');
 };
 const balanceBeforeRefund = await getBalance('user');
 const rejectedResult = await refreshTask(await findTask(wrongRatio.task.id), {
   evolink_api_key: 'fake',
+  seeapi_api_key: 'offline',
 });
 assert.equal(rejectedResult.status, 'failed');
 // Customers see a stable message; the raw cause stays on the task.
@@ -343,6 +373,73 @@ const moderatedView = await refreshTask(await findTask(moderated.task.id), {
 });
 assert.equal(moderatedView.status, 'failed');
 assert.equal(busySubmits, 0);
+// Provider success is provisional. Flagged output must never reach storage,
+// history or downloads, or trigger a resubmit, even for paid video edits.
+for (const kind of ['video', 'image'] as const) {
+  for (const verdict of ['blocked', 'unavailable'] as const) {
+    const id = 'review-' + kind + '-' + verdict;
+    const before = await getBalance('user');
+    await createTaskOnce({
+      ...params,
+      id,
+      mediaType: kind,
+      model: kind === 'video' ? GENJUTSU_MODEL_ID : 'gpt-image-2',
+      options: {
+        referenceVideo: 'https://media.example.com/ref.mp4',
+        leadImage: 'https://media.example.com/lead.jpg',
+      },
+    });
+    await client.execute({
+      sql: "UPDATE ai_task SET task_id = 'provider-output', created_at = ? WHERE id = ?",
+      args: [Date.now(), id],
+    });
+    let unexpected = 0;
+    globalThis.fetch = async (input, init) => {
+      const url = String(input);
+      if (url.includes('/v1/tasks/'))
+        return Response.json({
+          status: 'completed',
+          results: ['https://provider.example.com/unchecked'],
+        });
+      if (url === 'https://api.seeapi.com/v1/inferences') {
+        const { model, endpoint } = JSON.parse(String(init?.body));
+        if (verdict === 'unavailable')
+          return new Response('private diagnostics', { status: 401 });
+        return Response.json({
+          id: 'scan',
+          status: 'succeeded',
+          provider: 'seeapi',
+          model,
+          endpoint,
+          result: { type: 'json', data: { flagged: true, output: null } },
+        });
+      }
+      unexpected++;
+      throw new Error('No archiving or regeneration allowed');
+    };
+    const settings = { evolink_api_key: 'offline', seeapi_api_key: 'offline' };
+    const held = await refreshTask(await findTask(id), settings);
+    assert.equal(held.status, 'failed');
+    assert.equal(held.url, null);
+    assert.equal(
+      held.error,
+      verdict === 'blocked'
+        ? 'Content policy violation'
+        : 'Content safety check unavailable'
+    );
+    assert.doesNotMatch(
+      (await findTask(id)).taskResult!,
+      /unchecked|private diagnostics/
+    );
+    await assert.rejects(
+      getDownload('user', id, envConfigs.r2_domain),
+      /Download unavailable/
+    );
+    await refreshTask(await findTask(id), settings);
+    assert.equal(unexpected, 0);
+    assert.equal(await getBalance('user'), before);
+  }
+}
 globalThis.fetch = originalFetch;
 const { runD1HttpAtomicBatch } = await import('../src/core/db/d1-http');
 process.env.CLOUDFLARE_ACCOUNT_ID = 'fake-account';

@@ -663,11 +663,11 @@ export function genjutsuReadiness(
     (configs.r2_account_id || configs.r2_endpoint) &&
     configs.r2_domain?.startsWith('https://')
   );
-  const safetyReady =
-    configs.waffo_prompt_safety_enabled === 'false' ||
-    Boolean(
-      configs.waffo_merchant_id?.trim() && configs.waffo_private_key?.trim()
-    );
+  const safetyReady = Boolean(
+    configs.seeapi_api_key?.trim() &&
+    (configs.waffo_prompt_safety_enabled === 'false' ||
+      (configs.waffo_merchant_id?.trim() && configs.waffo_private_key?.trim()))
+  );
   return {
     provider,
     model: provider === 'evolink' ? GENJUTSU_EVOLINK_MODEL : GENJUTSU_ENDPOINT,

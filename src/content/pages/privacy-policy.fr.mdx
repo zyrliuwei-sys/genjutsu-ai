@@ -23,6 +23,8 @@ Nous utilisons vos informations pour exécuter vos générations, afficher votre
 
 ## Fournisseurs d’IA
 
+Avant la génération, nous transmettons à SeeAPI le texte et les liens vers les images ou vidéos de référence pour un contrôle de sécurité. Nous lui envoyons aussi les liens vers les images et vidéos générées avant de permettre leur consultation ou leur téléchargement. Le contrôle vidéo porte sur un échantillon d’images.
+
 Avant la génération, votre prompt et une indication de langue sont envoyés à l’API Prompt Screening de Waffo Pancake pour une décision de sécurité. Ce service de filtrage est conçu pour être sans état et renvoie un résultat `allow`, `review` ou `block`. Les prompts mis en révision ou bloqués ne sont pas envoyés au fournisseur de modèle choisi. Si l’analyse autorise la demande, votre prompt et les photos ou vidéos importées sont envoyés au fournisseur qui exécute le modèle choisi (par exemple EvoLink ou fal.ai, qui hébergent les modèles vidéo Kling que nous utilisons). Ces fournisseurs traitent les données uniquement pour renvoyer votre résultat, selon leurs propres conditions et politiques de confidentialité.
 
 ## Conservation et vos choix

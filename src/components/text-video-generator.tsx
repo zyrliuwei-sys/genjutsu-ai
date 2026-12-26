@@ -44,6 +44,8 @@ export type TextVideoCopy = Record<
   | 'download'
   | 'newVideo'
   | 'unavailable'
+  | 'contentPolicy'
+  | 'safetyUnavailable'
   | 'refund'
   | 'retry'
   | 'saveError'
@@ -103,6 +105,12 @@ export function TextVideoGenerator({
   useCheckoutReturn('text-video', () => setPaywall(true), restored);
   const [checking, setChecking] = useState(false);
   const failedShown = useRef<string | undefined>(undefined);
+  const failureMessage = (message?: string | null) =>
+    message === 'Content policy violation'
+      ? copy.contentPolicy
+      : message === 'Content safety check unavailable'
+        ? copy.safetyUnavailable
+        : message || copy.failed;
   const generationLock = useRef(false);
   const cost = studioCredits(getStudioModel('seedance-2')!, options);
   const product = singleVideoProduct(options);
@@ -227,7 +235,7 @@ export function TextVideoGenerator({
     queryClient.invalidateQueries({ queryKey: ['text-video-history', owner] });
     if (task.data.status === 'failed' && failedShown.current !== task.data.id) {
       failedShown.current = task.data.id;
-      toast.error(task.data.error || copy.failed);
+      toast.error(failureMessage(task.data.error));
     }
   }, [task.data?.status, task.data?.id]);
 
@@ -251,7 +259,15 @@ export function TextVideoGenerator({
     },
     onError: (error: Error) => {
       if (error.message === 'Insufficient credits') setPaywall(true);
-      else toast.error(error.message);
+      else {
+        if (error.message === 'Content policy violation') {
+          setRequestId(undefined);
+          void persist({ requestId: undefined }).catch(() =>
+            toast.error(copy.saveError)
+          );
+        }
+        toast.error(failureMessage(error.message));
+      }
     },
   });
   async function generate() {
@@ -534,7 +550,7 @@ export function TextVideoGenerator({
               )}
               <p>
                 {task.data?.status === 'failed'
-                  ? task.data.error || copy.failed
+                  ? failureMessage(task.data.error)
                   : locked
                     ? copy.working
                     : copy.empty}

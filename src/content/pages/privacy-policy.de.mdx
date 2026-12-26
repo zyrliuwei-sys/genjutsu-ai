@@ -23,6 +23,8 @@ Wir verwenden deine Informationen, um deine Generierungen auszuführen, deinen E
 
 ## KI-Anbieter
 
+Vor der Generierung senden wir den Prompt und Links zu Referenzbildern und -videos zur Sicherheitsprüfung an SeeAPI. Vor der Vorschau oder dem Download senden wir auch Links zu den generierten Bildern und Videos an SeeAPI. Bei Videos werden einzelne Bilder stichprobenartig geprüft.
+
 Vor der Generierung werden dein Prompt und ein Sprachhinweis zur Sicherheitsbewertung an die Prompt Screening API von Waffo Pancake gesendet. Der Prüfdienst ist zustandslos ausgelegt und liefert das Ergebnis `allow`, `review` oder `block`. Prompts mit dem Ergebnis „review“ oder „block“ werden nicht an den gewählten Modellanbieter gesendet. Lässt die Prüfung die Anfrage zu, werden dein Prompt und alle hochgeladenen Fotos oder Videos an den KI-Modellanbieter gesendet, der das gewählte Modell ausführt (zum Beispiel EvoLink oder fal.ai, die die von uns genutzten Kling-Videomodelle hosten). Diese Anbieter verarbeiten die Daten nur, um dein Ergebnis zu liefern, und zwar gemäß ihren eigenen Bedingungen und Datenschutzrichtlinien.
 
 ## Speicherdauer und deine Wahlmöglichkeiten

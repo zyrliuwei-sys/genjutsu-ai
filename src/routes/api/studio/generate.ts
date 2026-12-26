@@ -2,10 +2,12 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { AIMediaType, EvolinkProvider, FalProvider } from '@/core/ai';
 import { getAuth } from '@/core/auth';
+import { checkInputs } from '@/core/content-safety/seeapi';
 import {
   promptSafetyError,
   scanPromptWithWaffo,
 } from '@/core/content-safety/waffo';
+import { genjutsuReadiness } from '@/config/genjutsu';
 import { seedanceVideoRequest } from '@/config/seedance-frames';
 import {
   getStudioModel,
@@ -55,16 +57,7 @@ async function GET({ request }: { request: Request }) {
       });
     }
     const configs = await getAllConfigs();
-    const safetyReady =
-      configs.waffo_prompt_safety_enabled === 'false' ||
-      Boolean(configs.waffo_merchant_id && configs.waffo_private_key);
-    const storageReady = Boolean(
-      configs.r2_access_key &&
-      configs.r2_secret_key &&
-      configs.r2_bucket_name &&
-      (configs.r2_account_id || configs.r2_endpoint) &&
-      configs.r2_domain?.startsWith('https://')
-    );
+    const { safetyReady, storageReady } = genjutsuReadiness(configs);
     return respData({
       ready: Boolean(configs.evolink_api_key && safetyReady && storageReady),
     });
@@ -123,6 +116,7 @@ async function POST({ request }: { request: Request }) {
       if (
         imageUrls.some((url) => {
           try {
+            if (typeof url !== 'string' || url.length > 2048) return true;
             const parsed = new URL(url);
             return (
               parsed.protocol !== 'https:' ||
@@ -168,6 +162,7 @@ async function POST({ request }: { request: Request }) {
         : configs.fal_api_key;
     if (!configured) return respErr('Generation is not configured');
 
+    await checkInputs(configs, submissionId, prompt, imageUrls);
     const mediaType =
       model.kind === 'video' ? AIMediaType.VIDEO : AIMediaType.IMAGE;
     const claim = await createTaskOnce({

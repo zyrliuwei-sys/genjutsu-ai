@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 
 import { getAuth } from '@/core/auth';
+import { checkContent } from '@/core/content-safety/seeapi';
 import {
   getAllConfigs,
   isMaskedConfigValue,
@@ -41,6 +42,11 @@ async function POST({ request }: { request: Request }) {
     // falling back to saved config. Masked secrets mean "unchanged" — skip them
     // so the real saved value applies instead of the bullet placeholder.
     const configs = await getAllConfigs();
+    // Admin model tests can submit real prompts. Use saved moderation
+    // credentials only, before applying that provider's unsaved form fields.
+    if (['fal', 'replicate', 'openai', 'anthropic'].includes(group)) {
+      await checkContent(configs, crypto.randomUUID(), 'text', inputs.prompt);
+    }
     const changes =
       group === 'seeapi'
         ? await prepareSeeApiChanges(overrides, configs)

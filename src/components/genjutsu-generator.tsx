@@ -529,6 +529,7 @@ export function GenjutsuGenerator({
     remainingGenerations: (count: number) => string;
     generationRules: string;
     contentPolicy: string;
+    safetyUnavailable: string;
     generationBusy: string;
     generationFailed: string;
     /** Entry price for visitors who have not purchased a pack yet. */
@@ -1342,10 +1343,7 @@ export function GenjutsuGenerator({
       throw new Error(
         'Configure public R2 storage in Admin Settings before generating'
       );
-    if (!current.data.safetyReady)
-      throw new Error(
-        'Configure prompt safety screening in Admin Settings before generating'
-      );
+    if (!current.data.safetyReady) throw new Error(copy.safetyUnavailable);
     if (!current.data.aspects.includes(aspect))
       throw new Error(copy.ui.unsupportedSize);
     // Editing models preserve source framing: prepare the actual input, not
@@ -1584,16 +1582,16 @@ export function GenjutsuGenerator({
     },
   });
 
-  // The API reduces provider failures to these three messages (see
-  // publicTaskError); anything else is one of our own readable errors.
   const failureMessage = (error?: string | null) =>
     error === 'Content policy violation'
       ? copy.contentPolicy
-      : error === 'Service busy'
-        ? copy.generationBusy
-        : !error || error === 'Generation failed'
-          ? copy.generationFailed
-          : error;
+      : error === 'Content safety check unavailable'
+        ? copy.safetyUnavailable
+        : error === 'Service busy'
+          ? copy.generationBusy
+          : !error || error === 'Generation failed'
+            ? copy.generationFailed
+            : error;
 
   useEffect(() => {
     if (!task || !isDone(task)) return;
