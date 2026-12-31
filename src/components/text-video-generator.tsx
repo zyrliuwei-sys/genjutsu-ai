@@ -204,8 +204,7 @@ export function TextVideoGenerator({
   });
   const balance = useQuery({
     queryKey: ['credits'],
-    queryFn: () =>
-      apiGet<{ balance: number; hasPaidOrder: boolean }>('/api/credits'),
+    queryFn: () => apiGet<{ balance: number }>('/api/credits'),
     enabled: Boolean(owner),
   });
   const history = useQuery({
@@ -313,7 +312,7 @@ export function TextVideoGenerator({
       const credits = await balance.refetch();
       if (credits.isError || !credits.data)
         throw credits.error || new Error(copy.unavailable);
-      if (!credits.data.hasPaidOrder || credits.data.balance < cost) {
+      if (credits.data.balance < cost) {
         setPaywall(true);
         return;
       }

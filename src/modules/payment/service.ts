@@ -52,8 +52,9 @@ enum OrderStatus {
 
 // --- Payment Manager ---
 /**
- * Generation is prepaid: signup/manual grants alone must not bypass payment.
- * Admins are exempt so they can test with granted balance.
+ * Whether the account has paid before (admins count as paid). Only picks the
+ * first-purchase or top-up wording; generation checks the balance alone, so
+ * granted credits work without a purchase.
  */
 export async function hasPaidOrder(userId: string): Promise<boolean> {
   const admin = await db()

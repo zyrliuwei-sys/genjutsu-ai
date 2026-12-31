@@ -28,22 +28,26 @@ await client.execute(
   "UPDATE 'order' SET deleted_at=1 WHERE id='pending-order'"
 );
 assert.equal(await hasPaidOrder('free-user'), false);
-for (const path of [
-  'src/routes/api/studio/generate.ts',
-  'src/routes/api/genjutsu/generate.ts',
+// Generation needs enough balance, not a purchase: granted credits must work.
+for (const [path, cost] of [
+  ['src/routes/api/studio/generate.ts', 'price'],
+  ['src/routes/api/genjutsu/generate.ts', 'costCredits'],
 ]) {
   const source = await readFile(path, 'utf8');
-  assert.ok(source.includes('await hasPaidOrder(session.user.id)'));
-  assert.ok(
-    source.indexOf('await hasPaidOrder(session.user.id)') <
-      source.indexOf('const claim =') ||
-      source.indexOf('await hasPaidOrder(session.user.id)') <
-        source.indexOf('const task = await createTask')
-  );
+  const check = source.indexOf(`(await getBalance(session.user.id)) < ${cost}`);
+  assert.ok(check > 0 && check < source.indexOf('const claim ='));
+  assert.ok(!source.includes('hasPaidOrder'));
   assert.ok(!source.includes('isAdmin ? 0'));
+}
+for (const path of [
+  'src/components/genjutsu-generator.tsx',
+  'src/components/text-video-generator.tsx',
+]) {
+  const source = await readFile(path, 'utf8');
+  assert.ok(!/hasPaidOrder \|\|/.test(source));
 }
 const fal = await readFile('src/routes/api/ai/fal/generate.ts', 'utf8');
 assert.ok(fal.includes("spec.mediaType === 'video'"));
 console.log(
-  'PASS: no paid order / pending / deleted / wrong owner denied; paid order accepted; all video APIs gated before task creation; no zero-cost admin generation'
+  'PASS: paid-order lookup correct; all video APIs check balance before task creation and accept granted credits; no zero-cost admin generation'
 );

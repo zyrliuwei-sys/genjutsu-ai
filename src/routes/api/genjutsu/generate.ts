@@ -26,7 +26,6 @@ import {
 } from '@/modules/ai-tasks/service';
 import { getAllConfigs } from '@/modules/config/service';
 import { getBalance } from '@/modules/credits/service';
-import { hasPaidOrder } from '@/modules/payment/service';
 import {
   generationTaskId,
   validGenerationRequestId,
@@ -203,10 +202,7 @@ async function POST({ request }: { request: Request }) {
       return respErr(promptSafetyError(safetyResult));
     }
 
-    if (
-      !(await hasPaidOrder(session.user.id)) ||
-      (await getBalance(session.user.id)) < costCredits
-    ) {
+    if ((await getBalance(session.user.id)) < costCredits) {
       return respErr('Insufficient credits');
     }
 

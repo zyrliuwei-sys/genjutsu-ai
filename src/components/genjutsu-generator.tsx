@@ -1109,6 +1109,11 @@ export function GenjutsuGenerator({
       apiGet<{ balance: number; hasPaidOrder: boolean }>('/api/credits'),
     enabled: Boolean(user),
   });
+  // Price wording is for visitors who still need a first pack. Granted
+  // credits that cover the video get the plain Generate button.
+  const showFirstPrice =
+    !creditsQuery.data?.hasPaidOrder &&
+    (creditsQuery.data?.balance ?? 0) < costCredits;
   const taskQuery = useQuery({
     queryKey: ['genjutsu-task', taskId],
     queryFn: () => apiGet<GenjutsuTask>(`/api/studio/task?id=${taskId}`),
@@ -1762,7 +1767,7 @@ export function GenjutsuGenerator({
       const credits = await creditsQuery.refetch();
       if (credits.isError || !credits.data)
         throw new Error(copy.ui.verifyBalanceFailed);
-      if (!credits.data.hasPaidOrder || credits.data.balance < costCredits) {
+      if (credits.data.balance < costCredits) {
         track('paywall_shown', {
           reason: credits.data.hasPaidOrder ? 'low_balance' : 'no_paid_order',
           balance: credits.data.balance,
@@ -1851,8 +1856,7 @@ export function GenjutsuGenerator({
           const credits = await creditsQuery.refetch();
           // Cancelled checkouts leave the saved material available for a
           // manual retry; returning must not reopen a paywall in a loop.
-          if (!credits.data?.hasPaidOrder || credits.data.balance < costCredits)
-            return;
+          if (!credits.data || credits.data.balance < costCredits) return;
         }
         track('signin_resume', { action: pending, returnTick });
         await startGeneration();
@@ -2291,11 +2295,11 @@ export function GenjutsuGenerator({
               )}
               {running
                 ? copy.generatingTitle
-                : !creditsQuery.data?.hasPaidOrder
+                : showFirstPrice
                   ? copy.paidGenerate
                   : (theme?.generate ?? copy.ui.generateNow)}
             </button>
-            {!creditsQuery.data?.hasPaidOrder && (
+            {showFirstPrice && (
               <p
                 data-testid="first-price"
                 className={cn(
@@ -2824,9 +2828,7 @@ export function GenjutsuGenerator({
               className="bg-primary text-primary-foreground inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl text-base font-semibold disabled:opacity-50"
             >
               <ImageIcon className="size-5" />
-              {!creditsQuery.data?.hasPaidOrder
-                ? copy.paidUploadPhotoCta
-                : copy.uploadPhotoCta}
+              {showFirstPrice ? copy.paidUploadPhotoCta : copy.uploadPhotoCta}
             </button>
           ) : (
             <div className="flex flex-col gap-1.5">
@@ -2844,7 +2846,7 @@ export function GenjutsuGenerator({
                   )}
                   {running
                     ? copy.generatingTitle
-                    : !creditsQuery.data?.hasPaidOrder
+                    : showFirstPrice
                       ? copy.paidGenerate
                       : (theme?.generate ?? copy.ui.generateNow)}
                 </button>
