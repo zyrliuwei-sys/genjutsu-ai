@@ -7,14 +7,10 @@ const origin = process.env.SEO_TEST_ORIGIN || 'http://127.0.0.1:3003';
 const slugs = [
   'hit-the-road-dude-ai',
   'dime-dime-baby-ai',
-  'ozil-ai',
   'flying-car-ai',
   'crazy-frog-ai',
-  'bulin-47-ai',
   'pollo-ai-kissing',
-  'burning-bridges-ai',
   'dame-hombro-ai',
-  'tiny-desk-ai',
 ];
 const locales = ['', '/de', '/fr', '/es', '/pt-br'];
 const decode = (s) => s.replaceAll('&amp;', '&').replaceAll('&#x27;', "'");
@@ -62,10 +58,9 @@ assert.equal(
 );
 assertDestinations(section(home, 'trending-ai-video-effects'), [
   ...slugs.map((s) => `/${s}`),
-  '/58th-floor-ai',
 ]);
 console.log(
-  `PASS curl homepage: ${slugs.length + 1} static trend cards; protected title and H1 preserved`
+  `PASS curl homepage: ${slugs.length} static trend cards; protected title and H1 preserved`
 );
 
 for (const prefix of locales) {
@@ -76,7 +71,6 @@ for (const prefix of locales) {
   assert.ok(links.every((a) => a.href === `${prefix}/create#genjutsu-effects`));
   assertDestinations(section(effects, 'trending-ai-video-effects'), [
     ...slugs.map((s) => `${prefix}/${s}`),
-    '/58th-floor-ai',
   ]);
 }
 console.log(
@@ -119,7 +113,7 @@ for (const prefix of locales) {
     assert.equal(related[0].href, '/genjutsu-trends');
     assert.equal(
       related[0].text,
-      'All trending AI video memesExplore all 10 trends, photo tips and templates.'
+      'All trending AI video memesExplore trends, photo tips and templates.'
     );
     assert.equal(new Set(related.map((a) => a.href)).size, related.length);
     assert.ok(
@@ -128,7 +122,7 @@ for (const prefix of locales) {
         .every(
           (a) =>
             a.href !== path &&
-            (a.href === '/58th-floor-ai' ||
+            (a.href === '/sheru-bhai-ai' ||
               slugs.some((s) => a.href === `${prefix}/${s}`))
         ),
       path

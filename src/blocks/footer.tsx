@@ -12,13 +12,9 @@ export function Footer() {
         { label: m['road.nav'](), href: '/hit-the-road-dude-ai' },
         { label: m['dime.nav'](), href: '/dime-dime-baby-ai' },
         { label: m['flycar.nav'](), href: '/flying-car-ai' },
-        { label: m['ozil.nav'](), href: '/ozil-ai' },
         { label: m['frog.nav'](), href: '/crazy-frog-ai' },
-        { label: m['bulin.nav'](), href: '/bulin-47-ai' },
         { label: m['kiss.nav'](), href: '/pollo-ai-kissing' },
-        { label: m['bridges.nav'](), href: '/burning-bridges-ai' },
         { label: m['hombro.nav'](), href: '/dame-hombro-ai' },
-        { label: m['tinydesk.nav'](), href: '/tiny-desk-ai' },
       ],
     },
     {

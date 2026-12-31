@@ -2,14 +2,14 @@
 // matching about, examples, steps, check/fixes and FAQ keys. No new origin,
 // audience-size or output-quality claims are introduced here.
 export const trendsMeta = {
-  title: 'Genjutsu AI Trends: 10 Viral AI Video Memes to Try (2026)',
+  title: 'Genjutsu AI Trends: 6 Viral AI Video Memes to Try (2026)',
   description:
-    'Explore 10 AI video memes shared on short-video platforms, with scene templates, photo tips and step-by-step guides to make your own version from photos.',
+    'Explore 6 AI video memes shared on short-video platforms, with scene templates, photo tips and step-by-step guides to make your own version from photos.',
 };
 
 export const trendsIntro = [
-  'Genjutsu trends turn familiar short-video scenes into personal jokes: your face at a party, your pet behind a pickup window, or your everyday car attempting an impossible stunt. These AI video trends share a simple idea. Keep the action people recognize, then change who takes the leading role. The pause before a goal, a shoulder bounce and a surprised stare make each scene readable without a long explanation.',
-  'This guide brings together ten templates already available on this site. Most begin with one clear photo and a prepared reference clip, so you do not need to film the choreography or write a motion prompt. There are two useful exceptions: the kissing scene needs separate photos of two consenting adults, and the flying-car stunt needs a vehicle photo. Preview the scene, match your photo to its framing, check the displayed price, then review the finished MP4 before sharing. The examples illustrate reference scenes, not guaranteed personalized results.',
+  'Genjutsu trends turn familiar short-video scenes into personal jokes: your face at a party, your pet behind a pickup window, or your everyday car attempting an impossible stunt. These AI video trends share a simple idea. Keep the action people recognize, then change who takes the leading role. A bite of sweet bread, a shoulder bounce and a surprised stare make each scene readable without a long explanation.',
+  'This guide brings together six templates already available on this site. Most begin with one clear photo and a prepared reference clip, so you do not need to film the choreography or write a motion prompt. There are two useful exceptions: the kissing scene needs separate photos of two consenting adults, and the flying-car stunt needs a vehicle photo. Preview the scene, match your photo to its framing, check the displayed price, then review the finished MP4 before sharing. The examples illustrate reference scenes, not guaranteed personalized results.',
 ];
 
 export const trendSections = [
@@ -28,22 +28,6 @@ export const trendSections = [
       'Among genjutsu trends, this is the two-photo option. Upload one portrait for the person on the left and another for the person on the right. You do not need a photograph of the pair together. City lights, a painted night market, a spring park and a warm doorway offer different backgrounds. The previews are reference scenes; personalization uses paid credits. Use photos of consenting adults, then review the faces and contact before sharing the widescreen MP4.',
     ],
     tip: 'Choose Spring park in 16:9 with two front-facing portraits, keeping both faces unobstructed and matching each person to one side.',
-  },
-  {
-    id: 'burning-bridges',
-    title: 'Burning Bridges',
-    href: '/burning-bridges-ai',
-    studio: 'bridges-studio',
-    image: '/videos/burning-bridges/black-tee.jpg',
-    imageWidth: 960,
-    imageHeight: 540,
-    caption: 'Black tee and chain · the chandelier party',
-    format: '10 seconds · 16:9 · One photo',
-    paragraphs: [
-      'Burning Bridges puts a new host into a chandelier-lit dining-room party. The host approaches the camera, brings a silver cup toward the lens and points while friends dance behind them. The room and the surrounding crew make the routine recognizable, so this edit changes the host rather than replacing the whole party.',
-      'The available takes keep the same routine with a black tee, blue track jacket, white polo or teal blazer. Choose the outfit you would wear: clothing comes from the take, while your photo supplies the identity. Face clarity matters when the host moves close to the lens. The ten-second clips are widescreen and silent; add an available sound separately after downloading. Reference previews show the starting scene, not a finished result made from your photo.',
-    ],
-    tip: 'Choose Black tee and chain in 16:9 with a well-lit, front-facing portrait and a confident expression that suits the walk toward the camera.',
   },
   {
     id: 'flying-car',
@@ -112,40 +96,6 @@ export const trendSections = [
     tip: 'Choose Black shirt, deadpan stare in 16:9 with a sharp portrait whose mouth and cheeks are fully visible, keeping the whole bite-and-exit sequence.',
   },
   {
-    id: 'ozil',
-    title: 'Ozil',
-    href: '/ozil-ai',
-    studio: 'ozil-studio',
-    image: '/videos/ozil/red-hoodie.jpg',
-    imageWidth: 540,
-    imageHeight: 960,
-    caption: 'Red hoodie finish · the chip, pause and empty net',
-    format: '10 seconds · 9:16 · One photo',
-    paragraphs: [
-      'Ozil recasts the scorer in a football move built around an unusually calm finish. The player chips the approaching goalkeeper, pauses while two defenders slide past, then rolls the ball into the empty net. The keeper, tackles and stadium supply the contrast: the replacement scorer appears relaxed while everything around them is moving.',
-      'The red hoodie, five-a-side kit and office shirt takes follow the same sequence. Your photo defines the scorer rather than adding another player or a new celebration. Unlike face-only close-up AI video trends, this edit has to carry an identity through a running body and several turns. A waist-up or full-length photo gives the model shoulders, clothing and build to work with, instead of leaving everything below a tight selfie unspecified.',
-      'Pick a take whose outfit and proportions are close to the photograph. Keep the face evenly lit and unobstructed; group shots, heavy filters and sunglasses make the identity harder to read. The prepared sequence is ten seconds in vertical 9:16, with the reference keeping the chip, pause and finish together. The takes are silent, so add your chosen sound after downloading. Check the complete movement, not just the opening face: the football interaction and changes of direction are part of what makes this version recognizable.',
-    ],
-    tip: 'Choose Red hoodie finish in 9:16 with a clear waist-up or full-length portrait, or select the office-shirt take when it better matches your outfit.',
-  },
-  {
-    id: 'bulin-47',
-    title: 'Bulin 47',
-    href: '/bulin-47-ai',
-    studio: 'bulin-studio',
-    image: '/videos/bulin/cap.jpg',
-    imageWidth: 540,
-    imageHeight: 960,
-    caption: 'Cap and pink tee · the street freestyle',
-    format: 'Vertical 9:16 · One photo',
-    paragraphs: [
-      'Bulin 47 recreates a night-time street freestyle with a pink-shirted lead, dark sunglasses and a fan holding up a portable speaker. The camera turns toward the performer while the surrounding crowd films on phones. The restaurant lighting, speaker and spectators make the scene feel like an impromptu performance rather than a studio music video.',
-      'Choose the cap, pink-shirt-and-shades or cat take to decide who occupies the leading spot. The references keep the same routine and setting while your uploaded photo changes the performer. Only that main role is replaced: the fan with the speaker and the people filming remain part of the reference. This is the street-performance option within genjutsu trends, whereas Dame Hombro below isolates the shoulder move into its own dance scenes.',
-      'Because the look includes sunglasses, your mouth, jaw, hair and expression carry much of the likeness. A laughing or animated, front-facing photo fits the performance better than a neutral portrait with the face partly hidden. Match the take to the subject’s build and hairstyle where possible. The pet example offers another starting point, although animal results are less predictable than a human portrait. Download the silent vertical MP4, then align an available sound with the opening camera turn from the speaker toward the lead. The recreated takes do not include the artist’s original recording.',
-    ],
-    tip: 'Choose Cap and pink tee in 9:16 with a well-lit, expressive portrait, keeping the usual hairstyle, mouth and jaw clearly visible despite the template’s shades.',
-  },
-  {
     id: 'dame-hombro',
     title: 'Dame Hombro',
     href: '/dame-hombro-ai',
@@ -162,23 +112,6 @@ export const trendSections = [
     ],
     tip: 'Choose the 9:16 studio bounce for a solo shoulder routine with a clear half-body photo, or the red-lit crowd when you want the surrounding reaction.',
   },
-  {
-    id: 'tiny-desk',
-    title: 'Tiny Desk',
-    href: '/tiny-desk-ai',
-    studio: 'desk-studio',
-    image: '/videos/tiny-desk/laugh.jpg',
-    imageWidth: 540,
-    imageHeight: 960,
-    caption: 'The big laugh · a seat in the desk concert',
-    format: 'About 3.5–6 seconds · 9:16 · One photo',
-    paragraphs: [
-      'Tiny Desk puts the lead inside an office-style concert: musicians gather around a desk, a microphone and a red keyboard, with books and warm lamps behind them. The recreated scene can focus on a singer, a big laugh or a saxophone solo. Its appeal comes from seeing a familiar person suddenly occupy a seat in that small performance space.',
-      'Four cuts offer distinct moments rather than four unrelated settings. The band shot lasts about five seconds, the laugh about six, the sax solo about three and a half, and the finale about four. The band shot, laugh and finale replace the lead singer; the sax cut replaces that instrumentalist. One photo fills one seat, while the remaining musicians stay around the chosen performer.',
-      'If the reaction is your reason for trying genjutsu trends, preview the laugh close-up first. If the joke needs the whole group behind the desk, compare the band shot and finale. Use one sharp portrait facing the camera in good light, because the low, warm desk lighting already comes from the reference. These are silent, vertical 9:16 MP4 scenes, not a recording of you singing or playing. Add an available sound after export and match its hook to the strongest laugh or performance moment. The editor is independent of NPR and the Tiny Desk series.',
-    ],
-    tip: 'Choose The big laugh in 9:16 with a clear, well-lit portrait for a reaction clip, or select The sax solo to replace the instrumentalist instead.',
-  },
 ] as const;
 
 export const trendsFaq = [
@@ -192,11 +125,11 @@ export const trendsFaq = [
   },
   {
     q: 'Which template is the simplest starting point?',
-    a: 'Start with a one-photo scene that matches the photo you already have. Tiny Desk’s laugh cut suits a clear face portrait; Dame Hombro’s studio scene suits a half-body photo with visible shoulders. Both provide a prepared reference. This is a starting suggestion, not a guarantee of an easier or more accurate render.',
+    a: 'Start with a one-photo scene that matches the photo you already have. Dime Dime Baby suits a clear face portrait; Dame Hombro’s studio scene suits a half-body photo with visible shoulders. Both provide a prepared reference. This is a starting suggestion, not a guarantee of an easier or more accurate render.',
   },
   {
     q: 'How long are the videos, and should I choose 9:16 or 16:9?',
-    a: 'The prepared scenes range from roughly 3.5 to 10 seconds. Ozil, Bulin 47, Dame Hombro and Tiny Desk use vertical 9:16; Kissing, Burning Bridges, Flying Car and Dime Dime Baby use widescreen 16:9. Hit the Road Dude offers both, while Crazy Frog’s prepared chases use landscape framing. Follow the selected reference so important action stays in view.',
+    a: 'The prepared scenes range from roughly 5 to 10 seconds. Dame Hombro uses vertical 9:16; Kissing, Flying Car and Dime Dime Baby use widescreen 16:9. Hit the Road Dude offers both, while Crazy Frog’s prepared chases use landscape framing. Follow the selected reference so important action stays in view.',
   },
   {
     q: 'Do the templates include the trend songs?',

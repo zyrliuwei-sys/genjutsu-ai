@@ -43,20 +43,9 @@ const EFFECTS: Entry[] = [
     description: 'Become the rider in the Crazy Frog chase from one photo',
   },
   {
-    path: '/ozil-ai',
-    title: 'Ozil AI',
-    description: 'Become the player in the Ozil chip-goal trend from one photo',
-  },
-  {
     path: '/flying-car-ai',
     title: 'Flying Car AI',
     description: 'Put your own car into the ramp-and-flip stunt from one photo',
-  },
-  {
-    path: '/bulin-47-ai',
-    title: 'Bulin 47 AI',
-    description:
-      'Take the rapper’s place in the Bulin 47 street freestyle from one photo',
   },
   {
     path: '/pollo-ai-kissing',
@@ -64,22 +53,10 @@ const EFFECTS: Entry[] = [
     description: 'Recast a filmed kiss scene with two people, one photo each',
   },
   {
-    path: '/burning-bridges-ai',
-    title: 'Burning Bridges AI',
-    description:
-      'Host the chandelier party from the Drake Burning Bridges trend from one photo',
-  },
-  {
     path: '/dame-hombro-ai',
     title: 'Dame Hombro AI',
     description:
       'Do the Dame Hombro shoulder dance from the Bulin 47 trend from one photo, in four scenes including a dog take',
-  },
-  {
-    path: '/tiny-desk-ai',
-    title: 'Tiny Desk AI',
-    description:
-      'Take a seat at the tiny desk concert trend from one photo: lead mic, big laugh close-up or sax solo',
   },
 ];
 

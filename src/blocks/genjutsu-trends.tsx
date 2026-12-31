@@ -1,10 +1,6 @@
 import { ArrowDown, ArrowRight } from 'lucide-react';
 
-import {
-  FLOOR_PAGE_PATH,
-  SHERU_GUIDE_PATH,
-  SHERU_PAGE_PATH,
-} from '@/config/trends';
+import { SHERU_GUIDE_PATH, SHERU_PAGE_PATH } from '@/config/trends';
 import { Footer } from '@/blocks/footer';
 import { Header } from '@/blocks/header';
 import { SiteBreadcrumbs } from '@/components/site-breadcrumbs';
@@ -27,7 +23,9 @@ export function GenjutsuTrends() {
             ariaLabel="Breadcrumb"
             currentPage="Genjutsu AI Trends"
           />
-          <p className="trends-kicker">The 2026 scene guide · 10 templates</p>
+          <p className="trends-kicker">
+            The 2026 scene guide · {trendSections.length} templates
+          </p>
           <h1>Genjutsu AI Trends</h1>
           <div className="trends-intro-layout">
             <div className="trends-intro" data-testid="trends-intro">
@@ -56,18 +54,6 @@ export function GenjutsuTrends() {
         </header>
 
         <aside className="trends-wrap border-border mb-10 border-y py-6">
-          <p className="trends-kicker">New studio template</p>
-          <a className="trends-text-link" href={FLOOR_PAGE_PATH}>
-            58th Floor AI: make your two-photo studio duet
-            <ArrowRight size={17} aria-hidden />
-          </a>
-          <p className="text-muted-foreground mt-2 max-w-2xl">
-            Pick a 10-second teal-studio take, upload one portrait for each
-            performer and generate your own version.
-          </p>
-        </aside>
-
-        <aside className="trends-wrap border-border mb-10 border-b pb-6">
           <p className="trends-kicker">New lion-head template</p>
           <a className="trends-text-link" href={SHERU_PAGE_PATH}>
             Sheru Bhai AI: make your lion-head entrance

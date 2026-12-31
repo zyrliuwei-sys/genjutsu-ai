@@ -72,32 +72,6 @@ export const CRAZY_FROG_THEMES = [
 const CRAZY_FROG_DIRECTION =
   'Replace only the main crouching rider with the person from the image. Preserve the invisible motorcycle illusion: no bike, wheels, seat or handlebars under the main rider. Keep the pursuer, scenery, camera movement, riding pose, jumps and escape from the supplied reference video. Do not introduce a frog character or new actions absent from the reference.';
 
-/** Built-in goal takes use prepared 10s / 720×1280 generation inputs. */
-export const OZIL_THEMES = [
-  { slug: 'red-hoodie', name: 'Red hoodie finish', lead: 'red hoodie' },
-  { slug: 'five-a-side', name: 'Five-a-side kit', lead: 'orange kit' },
-  { slug: 'office-shirt', name: 'Office shirt goal', lead: 'light blue shirt' },
-] as const;
-const ozilDirection = (lead: string) =>
-  `Replace only the attacking player${lead ? ` in the ${lead}` : ''} who chips the ball over the goalkeeper, stops as the defenders slide past and rolls the ball into the empty net, using the person from the image. Keep the goalkeeper, both sliding defenders, the ball path, the stadium, the crowd, the floodlights, the camera pan and the timing exactly as in the reference video. Do not add players, crests or new actions.`;
-
-/** Built-in street freestyle takes use prepared 10s / 720×1280 generation inputs. */
-export const BULIN_THEMES = [
-  { slug: 'cap', name: 'Cap and pink tee', lead: 'grey cap and pink T-shirt' },
-  {
-    slug: 'cat',
-    name: 'Cat in shades',
-    lead: 'ginger cat with the gold chain',
-  },
-  {
-    slug: 'shades',
-    name: 'Pink shirt and shades',
-    lead: 'woman in the pink shirt',
-  },
-] as const;
-const bulinDirection = (lead: string) =>
-  `Replace only the freestyling rapper${lead ? ` (the ${lead})` : ''} facing the camera with the person from the image, dressed in a pink short-sleeve shirt and dark sunglasses. Keep the fan holding up the portable speaker, the crowd filming on their phones, the red-lit restaurant entrance at night, the hand gestures, the bounce, the pointing at the lens, the handheld vertical camera and the timing exactly as in the reference video. Do not add people, text, logos or new actions.`;
-
 /** Built-in shoulder-dance takes use prepared 6–10s / 720×1280 generation inputs. */
 export const DAME_HOMBRO_THEMES = [
   {
@@ -127,62 +101,6 @@ export const DAME_HOMBRO_THEMES = [
 ] as const;
 const dameHombroDirection = (lead: string) =>
   `Replace only the dancer${lead ? ` (the ${lead})` : ''} with the person from the image, dressed in a red short-sleeve T-shirt and grey trousers. Keep the shoulder bounce, the fists and the hands pulling at the shirt, the pointing, the people around the dancer, the portable speaker if one is held up, the background, the camera and the timing exactly as in the reference video. Do not add people, text, logos or new actions.`;
-
-/** Built-in tiny-desk takes cut from the trend clip: 3–6s / 720×1280 inputs. */
-export const TINY_DESK_THEMES = [
-  {
-    slug: 'band',
-    name: 'The band shot',
-    lead: 'bald lead singer in the yellow T-shirt at the microphone',
-    seconds: 5.25,
-  },
-  {
-    slug: 'laugh',
-    name: 'The big laugh',
-    lead: 'bald lead singer in the yellow T-shirt in the close-up',
-    seconds: 6.2,
-  },
-  {
-    slug: 'sax',
-    name: 'The sax solo',
-    lead: 'saxophone player in the solo close-up',
-    seconds: 3.45,
-  },
-  {
-    slug: 'finale',
-    name: 'Full-band finale',
-    lead: 'bald lead singer in the yellow T-shirt in the final band shot',
-    seconds: 3.67,
-  },
-] as const;
-const tinyDeskDirection = (lead: string) =>
-  `Replace only the ${lead} with the person from the image. Keep the tiny desk with its books, magazines and props, the red keyboard, the other musicians and their instruments, the packed shelves, the warm office lights, the microphone contact, the lip-sync and the timing exactly as in the reference video. Do not add people, instruments, text, logos or new actions.`;
-
-/** Built-in party takes use prepared 10s / 1280×720 generation inputs. */
-export const BURNING_BRIDGES_THEMES = [
-  {
-    slug: 'black-tee',
-    name: 'Black tee and chain',
-    lead: 'man in the black T-shirt and silver chain',
-  },
-  {
-    slug: 'tracksuit',
-    name: 'Blue track jacket',
-    lead: 'man in the black and blue track jacket',
-  },
-  {
-    slug: 'white-polo',
-    name: 'White polo',
-    lead: 'man in the white polo shirt',
-  },
-  {
-    slug: 'teal-blazer',
-    name: 'Teal blazer and shades',
-    lead: 'man in the teal blazer and sunglasses',
-  },
-] as const;
-const burningBridgesDirection = (lead: string) =>
-  `Replace only the host${lead ? ` (the ${lead})` : ''} who walks up to the camera holding a silver cup with the person from the image, keeping the host's outfit. Keep the cup, the walk-up, the raised hand toward the lens, the pointing and arm moves, the friends dancing around the host, the chandeliers, the white-clothed tables, the handheld camera and the timing exactly as in the reference video. Do not add people, text, logos or new actions.`;
 
 /** Built-in kiss takes use prepared 5s / 1280×720 generation inputs. */
 export const KISS_THEMES = [
@@ -265,27 +183,6 @@ export const HIT_THE_ROAD_THEMES = [
 const hitTheRoadDirection = (lead: string) =>
   `Replace only the driver (${lead}) in the pickup window with the subject from the image. Keep the white truck, window frame, steering wheel, pond-side greenery, off-camera speaker, skeptical glances, lean and pointing gestures from the reference. Preserve shot framing, timing and original sound. Keep the replacement seated inside the cab; do not add passengers, text or new actions.`;
 
-/** Two 10-second cuts; photo roles follow the opening shot, not later cuts. */
-export const FLOOR_THEMES = [
-  {
-    slug: 'handoff',
-    name: 'The mic handoff',
-    left: 'performer in the pink suit',
-    right: 'performer in the black sleeveless top',
-    seconds: 10,
-  },
-  {
-    slug: 'wide-duet',
-    name: 'The wide studio duet',
-    left: 'performer in the black sleeveless top',
-    right: 'performer in the pink suit',
-    seconds: 10,
-  },
-] as const;
-
-const floorDirection = (left: string, right: string) =>
-  `Photo 1 replaces the opening-left ${left}; photo 2 replaces the opening-right ${right}. Follow these same two performers through every close-up and camera cut, even if their screen positions change. Keep the teal studio, single hanging microphone, alternating performance, listening reactions, hand gestures, timing and original sound. Do not add a kiss, extra people, text or new actions.`;
-
 /** Prepared silent 10-second palace reference, normalized to 720×1280. */
 export const SHERU_THEMES = [
   { slug: 'palace', name: 'Palace entrance', seconds: 10 },
@@ -323,21 +220,6 @@ export const GENJUTSU_REFERENCES: Record<
     direction:
       'Transform only the main adult into a pale lion-headed character. Use the photo for body build, clothing and shoes; preserve the uploaded clip’s setting, walk, gestures, framing and timing. Keep the mane naturally above the collar. Do not add people, dialogue, text, logos or new actions.',
     subject: 'lion',
-  },
-  ...Object.fromEntries(
-    FLOOR_THEMES.map((theme) => [
-      `floor-${theme.slug}`,
-      {
-        name: theme.name,
-        direction: floorDirection(theme.left, theme.right),
-        subject: 'duo' as const,
-      },
-    ])
-  ),
-  '58th-floor-ai': {
-    name: '58th Floor AI',
-    direction: floorDirection('performer', 'performer'),
-    subject: 'duo',
   },
   ...Object.fromEntries(
     HIT_THE_ROAD_THEMES.map((theme) => [
@@ -387,20 +269,6 @@ export const GENJUTSU_REFERENCES: Record<
     ])
   ),
   ...Object.fromEntries(
-    OZIL_THEMES.map((theme) => [
-      `ozil-${theme.slug}`,
-      { name: theme.name, direction: ozilDirection(theme.lead) },
-    ])
-  ),
-  'ozil-ai': { name: 'Ozil AI', direction: ozilDirection('') },
-  ...Object.fromEntries(
-    BULIN_THEMES.map((theme) => [
-      `bulin-${theme.slug}`,
-      { name: theme.name, direction: bulinDirection(theme.lead) },
-    ])
-  ),
-  'bulin-47-ai': { name: 'Bulin 47 AI', direction: bulinDirection('') },
-  ...Object.fromEntries(
     DAME_HOMBRO_THEMES.map((theme) => [
       `hombro-${theme.slug}`,
       { name: theme.name, direction: dameHombroDirection(theme.lead) },
@@ -409,26 +277,6 @@ export const GENJUTSU_REFERENCES: Record<
   'dame-hombro-ai': {
     name: 'Dame Hombro AI',
     direction: dameHombroDirection(''),
-  },
-  ...Object.fromEntries(
-    TINY_DESK_THEMES.map((theme) => [
-      `tinydesk-${theme.slug}`,
-      { name: theme.name, direction: tinyDeskDirection(theme.lead) },
-    ])
-  ),
-  'tiny-desk-ai': {
-    name: 'Tiny Desk AI',
-    direction: tinyDeskDirection('main singer'),
-  },
-  ...Object.fromEntries(
-    BURNING_BRIDGES_THEMES.map((theme) => [
-      `bridges-${theme.slug}`,
-      { name: theme.name, direction: burningBridgesDirection(theme.lead) },
-    ])
-  ),
-  'burning-bridges-ai': {
-    name: 'Burning Bridges AI',
-    direction: burningBridgesDirection(''),
   },
   ...Object.fromEntries(
     KISS_THEMES.map((theme) => [

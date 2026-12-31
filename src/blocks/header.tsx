@@ -1,8 +1,4 @@
-import {
-  FLOOR_PAGE_PATH,
-  SHERU_PAGE_PATH,
-  TREND_HUB_PATH,
-} from '@/config/trends';
+import { SHERU_PAGE_PATH, TREND_HUB_PATH } from '@/config/trends';
 import { m } from '@/paraglide/messages.js';
 import { SiteHeader, type NavItem } from '@/components/site-header';
 
@@ -12,12 +8,6 @@ export function Header() {
       label: m['landing.nav.trending'](),
       items: [
         { href: TREND_HUB_PATH, label: 'All trends' },
-        {
-          href: FLOOR_PAGE_PATH,
-          label: m['floor.nav'](),
-          description: m['landing.hero.floor_tag'](),
-          thumb: '/videos/58th-floor/handoff.jpg',
-        },
         {
           href: '/hit-the-road-dude-ai',
           label: m['road.nav'](),
@@ -37,22 +27,10 @@ export function Header() {
           thumb: '/videos/flying-car/car.jpg',
         },
         {
-          href: '/ozil-ai',
-          label: m['ozil.nav'](),
-          description: m['landing.hero.ozil_tag'](),
-          thumb: '/videos/ozil/red-hoodie.jpg',
-        },
-        {
           href: '/crazy-frog-ai',
           label: m['frog.nav'](),
           description: m['landing.hero.frog_tag'](),
           thumb: '/videos/crazy-frog/neon-city.jpg',
-        },
-        {
-          href: '/bulin-47-ai',
-          label: m['bulin.nav'](),
-          description: m['landing.hero.bulin_tag'](),
-          thumb: '/videos/bulin/cap.jpg',
         },
         {
           href: '/pollo-ai-kissing',
@@ -61,22 +39,10 @@ export function Header() {
           thumb: '/videos/pollo-kissing/spring-park.jpg',
         },
         {
-          href: '/burning-bridges-ai',
-          label: m['bridges.nav'](),
-          description: m['landing.hero.bridges_tag'](),
-          thumb: '/videos/burning-bridges/black-tee.jpg',
-        },
-        {
           href: '/dame-hombro-ai',
           label: m['hombro.nav'](),
           description: m['landing.hero.hombro_tag'](),
           thumb: '/videos/dame-hombro/crowd.jpg',
-        },
-        {
-          href: '/tiny-desk-ai',
-          label: m['tinydesk.nav'](),
-          description: m['landing.hero.tinydesk_tag'](),
-          thumb: '/videos/tiny-desk/laugh.jpg',
         },
         {
           href: SHERU_PAGE_PATH,

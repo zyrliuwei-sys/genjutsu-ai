@@ -1,18 +1,13 @@
 import { useMemo, useState } from 'react';
 
 import {
-  BULIN_THEMES,
-  BURNING_BRIDGES_THEMES,
   CRAZY_FROG_THEMES,
   DAME_HOMBRO_THEMES,
   DIME_DIME_BABY_THEMES,
-  FLOOR_THEMES,
   FLYING_CAR_THEMES,
   HIT_THE_ROAD_THEMES,
   KISS_THEMES,
-  OZIL_THEMES,
   SHERU_THEMES,
-  TINY_DESK_THEMES,
 } from '@/config/genjutsu';
 import { pricingCatalog } from '@/config/pricing';
 import { formatUsd } from '@/lib/payment-options';
@@ -31,16 +26,11 @@ export function GenjutsuGenerator({
   theme?:
     | 'crazy-frog'
     | 'flying-car'
-    | 'ozil'
-    | 'bulin'
     | 'kiss'
-    | 'bridges'
     | 'hombro'
-    | 'tinydesk'
     | 'road'
     | 'dime'
-    | 'sheru'
-    | 'floor';
+    | 'sheru';
 } = {}) {
   // Mode switcher (Video Character Swap / Text to Video) is hidden for now.
   const [mode] = useState<'text' | 'edit'>('edit');
@@ -65,34 +55,6 @@ export function GenjutsuGenerator({
           image: `/videos/sheru/${item.slug}.jpg`,
           thumb: `/videos/sheru/${item.slug}.jpg`,
           clip: `/videos/sheru/references/${item.slug}.mp4`,
-          duration: item.seconds,
-          ratios: '9:16',
-          prompt: '',
-        })),
-      };
-    }
-    if (theme === 'floor') {
-      return {
-        title: 'Make your 58th Floor video',
-        choose: 'Choose your studio take',
-        photo: 'Photo 1 · Left',
-        photoHint: 'Left at clip start',
-        generate: 'Generate my 58th Floor video',
-        loading: 'Making your studio duet…',
-        retry: 'Try this duet again',
-        uploadTemplateId: '58th-floor-ai',
-        pickerInPanel: true,
-        partner: {
-          photo: 'Photo 2 · Right',
-          photoHint: 'Right at clip start',
-        },
-        templates: FLOOR_THEMES.map((item) => ({
-          id: `floor-${item.slug}`,
-          name: item.name,
-          asset: `floor-${item.slug}`,
-          image: `/videos/58th-floor/${item.slug}.jpg`,
-          thumb: `/videos/58th-floor/${item.slug}.jpg`,
-          clip: `/videos/58th-floor/references/${item.slug}.mp4`,
           duration: item.seconds,
           ratios: '9:16',
           prompt: '',
@@ -255,125 +217,6 @@ export function GenjutsuGenerator({
           thumb: `/videos/dame-hombro/${item.slug}.jpg`,
           clip: `/videos/dame-hombro/references/${item.slug}.mp4`,
           duration: item.seconds,
-          ratios: '9:16',
-          prompt: '',
-        })),
-      };
-    }
-    if (theme === 'tinydesk') {
-      const names = [
-        m['tinydesk.examples.band'](),
-        m['tinydesk.examples.laugh'](),
-        m['tinydesk.examples.sax'](),
-        m['tinydesk.examples.finale'](),
-      ];
-      return {
-        title: m['tinydesk.generator.title'](),
-        choose: m['tinydesk.generator.choose'](),
-        photo: m['tinydesk.generator.photo'](),
-        photoHint: m['tinydesk.generator.photo_hint'](),
-        generate: m['tinydesk.generator.generate'](),
-        loading: m['tinydesk.generator.loading'](),
-        retry: m['tinydesk.generator.retry'](),
-        uploadTemplateId: 'tiny-desk-ai',
-        pickerInPanel: true,
-        uniformPreviewBox: true,
-        templates: TINY_DESK_THEMES.map((item, i) => ({
-          id: `tinydesk-${item.slug}`,
-          name: names[i],
-          asset: `tinydesk-${item.slug}`,
-          image: `/videos/tiny-desk/${item.slug}.jpg`,
-          thumb: `/videos/tiny-desk/${item.slug}.jpg`,
-          clip: `/videos/tiny-desk/references/${item.slug}.mp4`,
-          duration: item.seconds,
-          ratios: '9:16',
-          prompt: '',
-        })),
-      };
-    }
-    if (theme === 'bridges') {
-      const names = [
-        m['bridges.examples.black_tee'](),
-        m['bridges.examples.tracksuit'](),
-        m['bridges.examples.white_polo'](),
-        m['bridges.examples.teal_blazer'](),
-      ];
-      return {
-        title: m['bridges.generator.title'](),
-        choose: m['bridges.generator.choose'](),
-        photo: m['bridges.generator.photo'](),
-        photoHint: m['bridges.generator.photo_hint'](),
-        generate: m['bridges.generator.generate'](),
-        loading: m['bridges.generator.loading'](),
-        retry: m['bridges.generator.retry'](),
-        uploadTemplateId: 'burning-bridges-ai',
-        pickerInPanel: true,
-        templates: BURNING_BRIDGES_THEMES.map((item, i) => ({
-          id: `bridges-${item.slug}`,
-          name: names[i],
-          asset: `bridges-${item.slug}`,
-          image: `/videos/burning-bridges/${item.slug}.jpg`,
-          thumb: `/videos/burning-bridges/${item.slug}.jpg`,
-          clip: `/videos/burning-bridges/references/${item.slug}.mp4`,
-          duration: 10,
-          ratios: '16:9',
-          prompt: '',
-        })),
-      };
-    }
-    if (theme === 'bulin') {
-      const names = [
-        m['bulin.examples.cap'](),
-        m['bulin.examples.cat'](),
-        m['bulin.examples.shades'](),
-      ];
-      return {
-        title: m['bulin.generator.title'](),
-        choose: m['bulin.generator.choose'](),
-        photo: m['bulin.generator.photo'](),
-        photoHint: m['bulin.generator.photo_hint'](),
-        generate: m['bulin.generator.generate'](),
-        loading: m['bulin.generator.loading'](),
-        retry: m['bulin.generator.retry'](),
-        uploadTemplateId: 'bulin-47-ai',
-        pickerInPanel: true,
-        templates: BULIN_THEMES.map((item, i) => ({
-          id: `bulin-${item.slug}`,
-          name: names[i],
-          asset: `bulin-${item.slug}`,
-          image: `/videos/bulin/${item.slug}.jpg`,
-          thumb: `/videos/bulin/${item.slug}.jpg`,
-          clip: `/videos/bulin/references/${item.slug}.mp4`,
-          duration: 10,
-          ratios: '9:16',
-          prompt: '',
-        })),
-      };
-    }
-    if (theme === 'ozil') {
-      const names = [
-        m['ozil.examples.red_hoodie'](),
-        m['ozil.examples.five_a_side'](),
-        m['ozil.examples.office_shirt'](),
-      ];
-      return {
-        title: m['ozil.generator.title'](),
-        choose: m['ozil.generator.choose'](),
-        photo: m['ozil.generator.photo'](),
-        photoHint: m['ozil.generator.photo_hint'](),
-        generate: m['ozil.generator.generate'](),
-        loading: m['ozil.generator.loading'](),
-        retry: m['ozil.generator.retry'](),
-        uploadTemplateId: 'ozil-ai',
-        pickerInPanel: true,
-        templates: OZIL_THEMES.map((item, i) => ({
-          id: `ozil-${item.slug}`,
-          name: names[i],
-          asset: `ozil-${item.slug}`,
-          image: `/videos/ozil/${item.slug}.jpg`,
-          thumb: `/videos/ozil/${item.slug}.jpg`,
-          clip: `/videos/ozil/references/${item.slug}.mp4`,
-          duration: 10,
           ratios: '9:16',
           prompt: '',
         })),

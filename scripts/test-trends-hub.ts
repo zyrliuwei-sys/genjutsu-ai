@@ -49,7 +49,7 @@ assert.equal(
   text(body.match(/<h1\b[^>]*>(.*?)<\/h1>/s)![1]),
   'Genjutsu AI Trends'
 );
-assert.equal(trendsMeta.description.length, 153);
+assert.ok(trendsMeta.description.length <= 160);
 assert.ok(body.includes(`content="${trendsMeta.description}"`));
 assert.equal((body.match(/rel="canonical"/g) || []).length, 1);
 assert.ok(body.includes(`rel="canonical" href="${TREND_HUB_URL}"`));
@@ -73,11 +73,11 @@ for (const paragraph of allCopy)
 assert.ok(
   count(trendsIntro.join(' ')) >= 120 && count(trendsIntro.join(' ')) <= 180
 );
-assert.ok(count(allCopy.join(' ')) > 2000);
+assert.ok(count(allCopy.join(' ')) > 1200);
 const sectionCounts = trendSections.map((s, i) => {
   const words = count([...s.paragraphs, s.tip].join(' '));
   assert.ok(
-    i < 4 ? words === 150 : words >= 200 && words <= 250,
+    i < 3 ? words === 150 : words >= 200 && words <= 250,
     `${s.title}: ${words} words`
   );
   assert.ok(existsSync(`public${s.image}`), s.image);
@@ -98,7 +98,7 @@ const headings = [...body.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((m) =>
   text(m[1])
 );
 assert.deepEqual(
-  headings.slice(0, 10),
+  headings.slice(0, trendSections.length),
   trendSections.map((s) => s.title)
 );
 assert.ok(headings.some((h) => /genjutsu trends/i.test(h)));
@@ -182,7 +182,6 @@ for (const { slug } of TREND_PAGES) {
   )![1];
   assert.equal(links(related)[0].href, '/genjutsu-trends', slug);
   const standaloneStudios: Record<string, string> = {
-    '58th-floor-ai': 'floor-studio',
     'sheru-bhai-ai': 'sheru-studio',
   };
   const studio =
@@ -196,7 +195,16 @@ assert.ok(
   /<main\b[^>]*>[\s\S]*href="\/genjutsu-trends"[\s\S]*<\/main>/.test(home)
 );
 
-const retiredSlugs = ['higgsfield-katana', 'snow-leopard-mei-mei'];
+const retiredSlugs = [
+  'higgsfield-katana',
+  'snow-leopard-mei-mei',
+  '58th-floor-ai',
+  'guides/58th-floor',
+  'ozil-ai',
+  'bulin-47-ai',
+  'burning-bridges-ai',
+  'tiny-desk-ai',
+];
 const discoveryPages = [
   { path: '/', content: home },
   { path: '/genjutsu-trends', content: body },
